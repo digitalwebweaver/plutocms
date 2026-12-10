@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Member directory — LVB Pluto, Vadodara</title>
+  <meta name="description" content="Directory of LVB Pluto members and their businesses.">
+  <meta name="theme-color" content="#0B4A6B">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="LVB Pluto">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="members">
+  <main>
+    <section class="phero">
+      <div class="container">
+        <div class="phero__copy">
+          <ol class="crumbs"><li><a href="index.html">Home</a></li><li>Members</li></ol>
+          <h1>Member <em>directory</em></h1>
+          <p>Every LVB Pluto member and the business they represent. Search by name, business or category and request an introduction.</p>
+        </div>
+        <div class="phero__stats" id="pheroStats"><div class="phero__stat"><b><span id="sMembers">10</span></b><span>Members</span></div><div class="phero__stat"><b><span id="sCats">6</span></b><span>Industries</span></div><div class="phero__stat"><b><span id="sLT">3</span></b><span>Leadership</span></div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container dir">
+        <aside class="dir__side">
+          <div class="fbox">
+            <p class="fbox__title"><span data-icon="filter"></span>Categories</p>
+            <div id="sideCats"></div>
+          </div>
+          <div class="fbox">
+            <label class="switch">Leadership team only<input type="checkbox" id="ltOnly"><i></i></label>
+          </div>
+          <div class="side-cta">
+            <h3>Want to join them?</h3>
+            <p>Visit a chapter meeting as our guest and meet the members.</p>
+            <a href="contact.html#visit-form" class="btn btn--light btn--sm btn--block">Plan a visit</a>
+          </div>
+        </aside>
+
+        <div class="dir__main" id="toolbarWrap">
+          <div class="dir__bar">
+            <label class="search-field"><span data-icon="search"></span><input type="search" id="dirSearch" placeholder="Search name, business or category" autocomplete="off"></label>
+            <label class="select"><span data-icon="sort"></span><select id="dirSort" aria-label="Sort"><option value="role">Leadership first</option><option value="az">Name A–Z</option><option value="cat">Category</option></select></label>
+            <div class="seg" role="tablist" aria-label="View"><button class="seg__btn is-active" data-view="cards" type="button"><span data-icon="grid"></span>Cards</button><button class="seg__btn" data-view="compact" type="button"><span data-icon="list"></span>Compact</button></div>
+          </div>
+          <div class="dir__mchips" id="mobileCats"></div>
+          <div class="dir__meta"><p class="dir__count" id="dirCount"></p></div>
+          <div class="dgrid" id="dirGrid"></div>
+          <div class="empty" id="dirEmpty" hidden>
+            <span class="tile" data-icon="search"></span>
+            <p>No member matches your filters.</p>
+            <button class="btn btn--secondary btn--sm" id="dirClear" type="button">Clear filters</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages/members.js"></script>
+</body>
+</html>

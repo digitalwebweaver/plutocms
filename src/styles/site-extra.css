@@ -1,0 +1,876 @@
+/* The public site no longer loads the app stylesheet (and its reset): the page-level basics it needs. */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+}
+
+/*
+ * Public site additions on top of the template (site.css, generated). Only what the template has no rule
+ * for, in its own tokens and idiom. Keep this file small: if the template gains a rule, delete ours.
+ */
+
+/* next/font family names; the template names the Google families directly. */
+.site {
+  --font: var(--font-jakarta), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-hi:
+    'Noto Sans Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', 'Devanagari Sangam MN', Mangal, sans-serif; /* system font: see globals.css */
+  /* The template's body{overflow-x:hidden} on a wrapper would make it a scroll container and break every
+     sticky element (header, toolbars, section nav). clip keeps the effect without that. */
+  overflow-x: clip;
+}
+/* Tailwind's base reset makes svg display:block; the template is written for inline icons (its own
+   `.tile > svg {display:block}` rules are more specific and still win). */
+.site svg {
+  display: inline;
+  vertical-align: baseline;
+}
+
+/* Editor preview: no site header above the page, so sticky offsets start at 0. */
+.site--bare {
+  --hdr: 0px;
+  padding-bottom: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.site .honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Forms: select + error text inside the template's .field/.input */
+.site .input select {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+}
+.site .field__err {
+  font-size: 13px;
+  font-weight: 600;
+  color: #c2412d;
+}
+.site .field.is-error .input,
+.site .input[aria-invalid='true'] {
+  border-color: #c2412d;
+  box-shadow: 0 0 0 4px #fbe6e2;
+}
+.site .form-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.site .form-alert {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #fbe6e2;
+  color: #a10e16;
+  font-size: 14px;
+  font-weight: 600;
+}
+.site .cform form,
+.site .mp-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.site .btn[disabled] {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Member page: rich text from the editor (sanitised), chips, hours, payments */
+.site .mp-rich {
+  font-size: 16.5px;
+  line-height: 1.8;
+  color: var(--ink-2);
+}
+.site .mp-rich p {
+  margin: 0 0 12px;
+}
+.site .mp-rich ul,
+.site .mp-rich ol {
+  margin: 0 0 12px;
+  padding-left: 22px;
+}
+.site .mp-rich a {
+  font-weight: 600;
+  text-decoration: underline;
+}
+.site .mp-rich > :last-child {
+  margin-bottom: 0;
+}
+.site .mp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+}
+.site .mp-svc__price {
+  margin: 2px 0 6px !important;
+  font-size: 13.5px !important;
+  font-weight: 700;
+  color: var(--blue) !important;
+}
+.site .mp-svc .link {
+  margin-top: 8px;
+  font-size: 13.5px;
+}
+.site .mp-svc__img {
+  width: 72px;
+  height: 72px;
+  flex: none;
+  border-radius: 12px;
+  object-fit: cover;
+}
+.site .mp-hours {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+.site .mp-hours caption {
+  text-align: left;
+  margin-bottom: 6px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.site .mp-hours th,
+.site .mp-hours td {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.site .mp-hours th {
+  text-align: left;
+  font-weight: 600;
+}
+.site .mp-hours td {
+  text-align: right;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.site .mp-hours tr:last-child th,
+.site .mp-hours tr:last-child td {
+  border-bottom: 0;
+}
+.site .mp-pay {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+.site .mp-pay img {
+  width: 160px;
+  height: 160px;
+  padding: 8px;
+  border-radius: var(--r);
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.site .mp-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+.site .mp-addr {
+  margin: 0 0 14px;
+  font-style: normal;
+  line-height: 1.7;
+}
+.site .mp-updated {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.site .mp-sec .faq {
+  max-width: none;
+}
+.site .mp-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.site .cbtn--directions > span,
+.site .cbtn--booking > span {
+  background: var(--gold-soft);
+  color: #8a5a0b;
+}
+.site .sbtn--x:hover,
+.site .sbtn--google:hover,
+.site .sbtn--youtube:hover {
+  background: var(--navy);
+}
+
+/* Home: chapter teams (FR-TEAM-006) and testimonials, in the template's card idiom */
+.site .teams {
+  margin-top: 40px;
+}
+.site .teams .bcard {
+  flex-direction: column;
+  gap: 10px;
+}
+.site .teams ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  width: 100%;
+}
+.site .teams li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 14.5px;
+}
+.site .teams li a:hover {
+  color: var(--blue);
+}
+
+/* Directory: category options are links (category pages are real URLs, FR-CHAP-004) */
+.site a.fopt,
+.site a.chipf {
+  color: var(--ink-2);
+}
+.site a.fopt.is-active,
+.site a.chipf.is-active {
+  color: #fff;
+}
+
+/* Without JavaScript nothing waits for the reveal animation. */
+.site.no-js .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+/* Contact form tabs are links to /visit and /join (the template's are buttons). */
+.site .tabs a {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-2);
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.site .tabs a.is-active {
+  background: var(--grad);
+  color: #fff;
+}
+@media (max-width: 899px) {
+  .site .tabs a {
+    flex: 1;
+    justify-content: center;
+    padding: 0 10px;
+  }
+}
+@media (max-width: 899px) {
+  .site--bare .mp-bar {
+    bottom: calc(10px + var(--sab));
+  }
+  .site--bare:has(.mp-bar) {
+    padding-bottom: 76px;
+  }
+}
+.site .stat__n {
+  white-space: nowrap;
+}
+/* Contact map placeholder until tapped (same size as the template's map iframe). */
+.site .cmap__ph {
+  position: relative;
+  overflow: hidden;
+  height: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: var(--grad-deep);
+  color: #cfe0ea;
+}
+.site .cmap__ph::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.3;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.45) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.site .cmap__ph > * {
+  position: relative;
+}
+.site .cmap__ph small {
+  font-size: 12.5px;
+}
+@media (max-width: 899px) {
+  .site .cmap__ph {
+    height: 240px;
+  }
+}
+
+/* Member page: one bottom bar at a time on phones — the site tab bar while the card's contact buttons are on
+   screen, then the member's action bar (ActionBarSwap). */
+@media (max-width: 899px) {
+  .site:not(.site--bare) .mp-bar {
+    bottom: calc(10px + var(--sab));
+    transform: translateY(calc(100% + 20px));
+    opacity: 0;
+    transition:
+      transform 0.35s var(--ease),
+      opacity 0.25s;
+  }
+  body.mp-bar-on .site .mp-bar {
+    transform: none;
+    opacity: 1;
+  }
+  .site .tabbar {
+    transition: transform 0.35s var(--ease);
+  }
+  body.mp-bar-on .site .tabbar {
+    transform: translateY(calc(100% + 40px));
+  } /* the Members FAB sits above the bar */
+}
+
+/* Member page "In short" (FR-SEO-009): a quiet fact card above the sections, in the template's tokens. */
+.site .mp-summary {
+  padding: 18px 22px;
+  border-radius: var(--r-lg);
+  background: var(--blue-50);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--gold);
+}
+.site .mp-summary h2 {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.site .mp-summary p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+@media (max-width: 899px) {
+  .site .mp-summary {
+    padding: 16px 16px 16px 18px;
+  }
+}
+
+/* ── Accessibility (6D, Lighthouse) ───────────────────────────────────────────────────────── */
+/* The template's muted grey (#6B7C88) is 4.3:1 on white; WCAG AA needs 4.5:1. One step darker, same hue. */
+.site {
+  --ink-3: #5a6b77;
+}
+/* Key/value rows are lists now (a <dl> can't hold the icon tile); same look as the template's dt/dd. */
+.site .kv__k {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.site .kv__v {
+  display: block;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+/* Hero feature titles became h2 (heading order: they follow the h1); template look of .feature h3. */
+.site .feature h2 {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 700;
+}
+@media (max-width: 899px) {
+  .site .feature h2 {
+    font-size: 15px;
+  }
+}
+
+/* ── Member page, concept A: digital visiting card (owner-approved 2026-12-10) ─────────────── */
+.site .mpa {
+  background: var(--blue-50);
+}
+.site .mpa-layout {
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  padding-top: 24px;
+  padding-bottom: 80px;
+}
+.site .mpa-crumbs {
+  grid-column: 1 / -1;
+}
+.site .mpa-crumbs .crumbs {
+  margin: 0;
+  color: var(--ink-3);
+}
+.site .mpa-crumbs .crumbs a {
+  color: var(--navy);
+}
+.site .mpa-crumbs .crumbs li + li::before {
+  color: var(--ink-3);
+}
+
+/* The card: gold top edge, photo, who, business, four contact tiles, extras, QR. Sticky beside the content. */
+.site .mpa-card {
+  position: sticky;
+  top: calc(var(--hdr) + 20px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  border-radius: 28px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 10px solid var(--gold);
+  box-shadow: 0 24px 50px -30px rgba(6, 42, 63, 0.4);
+}
+.site .mpa-card__id {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.site .mpa-card__photo .ph {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  border-radius: 22px;
+  font-size: 64px;
+}
+.site .mpa-card__who h1 {
+  margin: 10px 0 2px;
+  font-size: 32px;
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.site .mpa-card__role {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink-3);
+}
+.site .mpa-card .badge {
+  background: var(--gold-soft, #fcf1dc);
+  color: #7a4b00;
+}
+.site .mpa-card .badge--soft {
+  background: var(--blue-50);
+  color: var(--navy);
+}
+.site .mpa-member {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--blue-50);
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+}
+.site .mpa-card__biz {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.site .mpa-card__biz b {
+  display: block;
+  font-size: 16px;
+}
+.site .mpa-card__biz small {
+  display: block;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.site .mpa-acts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.site .mpa-act {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  height: 52px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--blue-50);
+  color: var(--navy);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.site .mpa-act > span {
+  display: inline-flex;
+  font-size: 19px;
+}
+.site .mpa-act:hover {
+  background: var(--navy);
+  color: #fff;
+}
+.site .mpa-act--wa {
+  background: #1a7f45;
+  color: #fff;
+}
+.site .mpa-act--wa:hover {
+  background: #146637;
+  color: #fff;
+}
+.site .mpa-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.site .mpa-more:empty {
+  display: none;
+}
+.site .mpa-more > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--navy);
+}
+.site .mpa-more .mp-share {
+  height: auto;
+  padding: 0;
+  border: 0;
+  color: var(--navy);
+  font-size: 14px;
+}
+.site .mpa-more .mp-share:hover {
+  background: none;
+  color: var(--ink);
+}
+.site .mpa-more .sbtns {
+  margin-left: auto;
+}
+.site .mpa-more .sbtn {
+  width: 36px;
+  height: 36px;
+}
+.site .mpa-card__cta {
+  display: none;
+}
+.site .mpa-qr {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--blue-50);
+}
+.site .mpa-qr img {
+  flex: none;
+  padding: 6px;
+  border-radius: 10px;
+  background: #fff;
+}
+.site .mpa-qr p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+.site .mpa-qr b {
+  display: block;
+  color: var(--ink);
+  font-size: 14px;
+}
+.site .mpa-since {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-3);
+  text-align: center;
+}
+.site .mpa-enquire {
+  justify-content: center;
+}
+
+/* Right column: business header, tagline, section nav, content. */
+.site .mpa-main {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+.site .mpa-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.site .mpa-head .blogo {
+  width: 72px;
+  height: 72px;
+  flex: none;
+  border-radius: 18px;
+}
+.site .mpa-head__text {
+  min-width: 0;
+}
+.site .mpa-head__biz {
+  margin: 0;
+  font-size: clamp(30px, 3.2vw, 40px);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.site .mpa-head__where {
+  margin: 4px 0 0;
+  font-size: 16px;
+  color: var(--ink-3);
+}
+.site .mpa-head .mpa-enquire {
+  margin-left: auto;
+  flex: none;
+}
+.site .mpa-lede {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.site .mpa-main .mp-nav {
+  margin: 0;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+.site .mpa-main .mp-nav .container {
+  max-width: none;
+  padding: 0 6px;
+}
+.site .mpa-main .mp-summary {
+  background: #fff;
+}
+.site .mpa-web {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-weight: 600;
+}
+.site .mpa-web svg {
+  color: var(--navy);
+}
+
+@media (max-width: 1100px) {
+  .site .mpa-layout {
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 24px;
+  }
+  .site .mpa-head .mpa-enquire {
+    display: none;
+  }
+  .site .mpa-card__cta {
+    display: block;
+  }
+  .site .mpa-card__cta .btn {
+    width: 100%;
+  }
+}
+
+/* Phones: the card comes first and scrolls with the page; business row inside it; four tiles in a row. */
+@media (max-width: 899px) {
+  .site .mpa-layout {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding-top: 14px;
+    padding-bottom: 40px;
+  }
+  .site .mpa-crumbs .crumbs {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  .site .mpa-crumbs .crumbs li:not(:nth-child(2)):not(:last-child) {
+    display: none;
+  }
+  .site .mpa-crumbs .crumbs li:nth-child(2)::before {
+    display: none;
+  }
+  .site .mpa-crumbs .crumbs li:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .site .mpa-card {
+    position: static;
+    gap: 14px;
+    padding: 20px;
+    border-radius: 24px;
+    border-top-width: 8px;
+  }
+  .site .mpa-card__id {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
+  .site .mpa-card__photo {
+    width: 92px;
+    flex: none;
+  }
+  .site .mpa-card__photo .ph {
+    border-radius: 46px;
+    font-size: 28px;
+  }
+  .site .mpa-card__who {
+    min-width: 0;
+  }
+  .site .mpa-card__who h1 {
+    margin-top: 8px;
+    font-size: 26px;
+  }
+  .site .mpa-card__role {
+    font-size: 14px;
+  }
+  .site .mpa-card__biz {
+    display: flex;
+  }
+  .site .mpa-card__biz .blogo {
+    width: 48px;
+    height: 48px;
+    flex: none;
+  }
+  .site .mpa-acts {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    grid-auto-flow: column;
+  }
+  .site .mpa-act {
+    flex-direction: column;
+    gap: 6px;
+    height: 74px;
+    padding: 0 4px;
+    font-size: 12px;
+    border-radius: 16px;
+  }
+  .site .mpa-act > span {
+    font-size: 22px;
+  }
+  .site .mpa-head {
+    display: none;
+  }
+  .site .mpa-lede {
+    font-size: 15.5px;
+  }
+  .site .mpa-main {
+    gap: 14px;
+  }
+  .site .mpa-main .mp-nav {
+    border-radius: 0;
+    border-width: 0 0 1px;
+    margin: 0 -20px;
+    padding: 0 14px;
+  }
+  .site .mpa-qr {
+    display: none;
+  }
+  .site .mpa-more .mp-share {
+    width: auto;
+  }
+  .site .mpa-more .mp-share span {
+    display: inline;
+  } /* the template hides the label on phones */
+}
+
+/* Privacy notice and other plain-text pages (template typography, readable line length). */
+.site .legal {
+  max-width: 760px;
+  margin: 0 auto;
+  font-size: 16.5px;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+.site .legal h2 {
+  margin: 36px 0 10px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.site .legal h2:first-child {
+  margin-top: 0;
+}
+.site .legal p,
+.site .legal ul {
+  margin: 0 0 14px;
+}
+.site .legal ul {
+  padding-left: 20px;
+}
+.site .legal li {
+  margin-bottom: 8px;
+}
+.site .legal b {
+  color: var(--ink);
+}
+.site .legal a {
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* 7A accessibility: privacy links readable and distinguishable (axe color-contrast, link-in-text-block). */
+.site .ftr__bottom a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.site .form-note a {
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Revealed state lives in an attribute React never rewrites (see chrome.tsx). */
+.site .reveal[data-in] {
+  opacity: 1;
+  transform: none;
+}

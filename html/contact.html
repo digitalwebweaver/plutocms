@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contact us — LVB Pluto, Vadodara</title>
+  <meta name="description" content="Contact LVB Pluto and plan a visit to a chapter meeting.">
+  <meta name="theme-color" content="#0B4A6B">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="LVB Pluto">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="contact">
+  <main>
+    <section class="phero">
+      <div class="container">
+        <div class="phero__copy">
+          <ol class="crumbs"><li><a href="index.html">Home</a></li><li>Contact</li></ol>
+          <h1>Let’s <em>connect</em></h1>
+          <p>Plan a visit to a chapter meeting or send us a question. The chapter team will get back to you.</p>
+        </div>
+        
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="ccards">
+        <a class="ccard reveal" href="#visit-form"><span class="tile" data-icon="calendar"></span><h3>Visit a meeting</h3><p>Attend as our guest</p><b>Every 15 days</b></a>
+        <a class="ccard reveal" style="--d:.05s" href="tel:+919624597597"><span class="tile" data-icon="phone"></span><h3>Call LVB India</h3><p>Head office</p><b>+91 96245 97597</b></a>
+        <a class="ccard reveal" style="--d:.1s" href="mailto:info@lvb-india.com"><span class="tile" data-icon="mail"></span><h3>Email LVB India</h3><p>Head office</p><b>info@lvb-india.com</b></a>
+        <div class="ccard reveal" style="--d:.15s"><span class="tile" data-icon="instagram"></span><h3>Follow LVB Pluto</h3><p>News and event photos</p>
+          <div class="social"><a href="https://www.instagram.com/lvbpluto" target="_blank" rel="noopener" aria-label="Instagram" data-icon="instagram"></a><a href="https://facebook.com/lvbpluto" target="_blank" rel="noopener" aria-label="Facebook" data-icon="facebook"></a><a href="https://www.youtube.com/@lvbpluto" target="_blank" rel="noopener" aria-label="YouTube" data-icon="youtube"></a></div></div>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container contact__grid">
+        <div class="cform reveal" id="visit-form">
+          <div class="tabs" id="formTabs" role="tablist"><button type="button" class="is-active" data-mode="visit">Plan a visit</button><button type="button" data-mode="enquiry">General enquiry</button></div>
+          <form id="visitForm" novalidate>
+            <h3 class="visit__title" id="formTitle">Request a seat at the next meeting</h3>
+            <div class="form-row">
+              <div class="field"><label for="fName">Full name *</label><div class="input"><span data-icon="user"></span><input id="fName" name="name" required placeholder="Your name"></div></div>
+              <div class="field"><label for="fPhone">Phone *</label><div class="input"><span data-icon="phone"></span><input id="fPhone" name="phone" type="tel" required placeholder="+91"></div></div>
+            </div>
+            <div class="field"><label for="fEmail">Email</label><div class="input"><span data-icon="mail"></span><input id="fEmail" name="email" type="email" placeholder="you@business.com"></div></div>
+            <div class="field"><label for="fBiz">Business name</label><div class="input"><span data-icon="briefcase"></span><input id="fBiz" name="business" placeholder="Company and what you do"></div></div>
+            <div class="field" data-mode-field="visit"><label for="fMeet">Member you'd like to meet <em>(optional)</em></label><div class="input"><span data-icon="users"></span><input id="fMeet" name="meet" placeholder="e.g. Ankit Parikh"></div></div>
+            <div class="field" data-mode-field="enquiry" hidden><label for="fMsg">Your message *</label><div class="input textarea"><textarea id="fMsg" name="message" placeholder="How can we help?"></textarea></div></div>
+            <button class="btn btn--primary btn--block" type="submit"><span id="formBtn">Request a seat</span> <span class="btn__ic" data-icon="arrow"></span></button>
+          </form>
+          <div class="formcard__done" id="formDone" hidden>
+            <span class="tile tile--lg" data-icon="check"></span>
+            <h3 id="doneTitle">Thank you.</h3>
+            <p>The chapter team will get back to you shortly.</p>
+            <button class="btn btn--secondary btn--sm" id="formReset" type="button">Send another request</button>
+          </div>
+        </div>
+        <div class="reveal" style="--d:.1s">
+          <div class="cmap">
+            <iframe title="Vadodara map" loading="lazy" src="https://www.google.com/maps?q=Vadodara%2C%20Gujarat&output=embed"></iframe>
+            <div class="cmap__info"><span class="tile tile--sm" data-icon="pin"></span><div><b>LVB Pluto, Vadodara</b><span>Venue is shared when your visit is confirmed</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint">
+      <div class="container">
+        <div class="section-head section-head--center reveal"><p class="label">FAQ</p><h2 class="h2">Common questions</h2></div>
+        <div class="faq" id="faq"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages/contact.js"></script>
+</body>
+</html>

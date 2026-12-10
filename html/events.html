@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Events — LVB Pluto, Vadodara</title>
+  <meta name="description" content="Events of LVB Pluto and LVB Vadodara.">
+  <meta name="theme-color" content="#0B4A6B">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="LVB Pluto">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="events">
+  <main>
+    <section class="phero">
+      <div class="container">
+        <div class="phero__copy">
+          <ol class="crumbs"><li><a href="index.html">Home</a></li><li>Events</li></ol>
+          <h1>Chapter <em>events</em></h1>
+          <p>Conclaves, visitor days, sports and more. Where LVB Pluto members meet beyond the weekly room.</p>
+        </div>
+        <div class="phero__stats" id="pheroStats"><div class="phero__stat"><b><span id="sEvents">3</span></b><span>Events</span></div><div class="phero__stat"><b>15</b><span>Days between meetings</span></div><div class="phero__stat"><b>95+</b><span>LVB cities</span></div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div id="featured"></div>
+        <div class="section-head section-head--row">
+          <div class="reveal"><p class="label">All events</p><h2 class="h2">Browse events</h2></div>
+        </div>
+        <div class="tabs" id="evTabs" role="tablist"></div>
+        <div class="egrid" id="evGrid"></div>
+        <div class="empty empty--events" id="evEmpty" hidden>
+          <span class="tile" data-icon="calendar"></span>
+          <p>No upcoming events announced yet.</p>
+          <a class="btn btn--secondary btn--sm" href="https://www.instagram.com/lvbpluto" target="_blank" rel="noopener">Follow us on Instagram</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages/events.js"></script>
+</body>
+</html>

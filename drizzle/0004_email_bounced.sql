@@ -1,0 +1,1 @@
+ALTER TABLE `users` ADD `email_bounced_at` datetime(3);

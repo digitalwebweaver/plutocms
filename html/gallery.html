@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gallery — LVB Pluto, Vadodara</title>
+  <meta name="description" content="Photos from LVB Pluto meetings and events.">
+  <meta name="theme-color" content="#0B4A6B">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="LVB Pluto">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="gallery">
+  <main>
+    <section class="phero">
+      <div class="container">
+        <div class="phero__copy">
+          <ol class="crumbs"><li><a href="index.html">Home</a></li><li>Gallery</li></ol>
+          <h1>Moments from <em>the chapter</em></h1>
+          <p>Photos from LVB Pluto meetings, conclaves and events.</p>
+        </div>
+        
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="gfilters" id="gFilters"></div>
+        <div class="masonry" id="gGrid"></div>
+      </div>
+    </section>
+    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Photo viewer">
+      <button class="round-btn lightbox__close" type="button" data-lb="close" aria-label="Close"><span data-icon="close"></span></button>
+      <button class="round-btn lightbox__prev" type="button" data-lb="prev" aria-label="Previous"><span data-icon="chevL"></span></button>
+      <img class="lightbox__img" id="lbImg" alt="">
+      <button class="round-btn lightbox__next" type="button" data-lb="next" aria-label="Next"><span data-icon="chevR"></span></button>
+      <div class="lightbox__bar"><div><b id="lbCap"></b><small id="lbAlbum"></small></div><small id="lbPos"></small></div>
+    </div>
+  </main>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages/gallery.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "LVB Pluto",
+  "short_name": "LVB Pluto",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "icons": [{ "src": "assets/logo.png", "sizes": "1024x358", "type": "image/png" }]
+}

@@ -1,0 +1,1 @@
+ALTER TABLE `profiles` ADD `qualifications` varchar(500);

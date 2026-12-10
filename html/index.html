@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LVB Pluto — Business Networking Chapter, Vadodara</title>
+  <meta name="description" content="LVB Pluto is a business networking chapter of LVB India in Vadodara. Meet the members, see what they do and plan a visit.">
+  <meta name="theme-color" content="#0B4A6B">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="LVB Pluto">
+  <meta property="og:title" content="LVB Pluto — Business Networking">
+  <meta property="og:description" content="Where Vadodara's businesses grow together.">
+  <meta property="og:image" content="assets/logo.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="home">
+
+  <main>
+
+    <!-- ============ HERO SLIDER ============ -->
+    <section class="hero" id="home" data-section="home">
+      <div class="slider" id="slider" aria-roledescription="carousel">
+        <div class="slider__slides" id="slides"></div>
+        <div class="slider__shade"></div>
+
+        <div class="container slider__content">
+          <div class="slider__copy" id="slideCopy"></div>
+          <div class="hero__ctas">
+            <a href="#members" class="btn btn--light">Meet the members <span class="btn__ic" data-icon="arrow"></span></a>
+            <a href="contact.html#visit-form" class="btn btn--glass">Plan a visit</a>
+          </div>
+        </div>
+
+        <div class="container slider__controls">
+          <div class="slider__bars" id="slideBars"></div>
+          <div class="slider__nav">
+            <span class="slider__count"><b id="slideNum">01</b> / <span id="slideTotal">03</span></span>
+            <button class="round-btn" id="slidePrev" type="button" aria-label="Previous slide" data-icon="chevL"></button>
+            <button class="round-btn" id="slideNext" type="button" aria-label="Next slide" data-icon="chevR"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="features" id="features"></div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about" data-section="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="label">About LVB</p>
+          <h2 class="h2">Three letters. <span class="grad">One growing network.</span></h2>
+          <p class="lead">LVB is one of India's fastest-growing business networking communities, founded on August 12 by two childhood friends. LVB Pluto is its chapter in Vadodara, where local entrepreneurs grow together through structured, result-oriented networking.</p>
+        </div>
+        <div class="about__grid">
+          <div>
+            <div class="acro reveal" id="acro">
+              <button class="acro__row is-open" type="button" aria-expanded="true"><span class="acro__letter">L</span><span class="acro__body"><span class="acro__word">Local</span><span class="acro__text"><span>It starts in our own city. Vadodara's entrepreneurs, startups and professionals supporting one another first.</span></span></span><span class="acro__toggle" data-icon="plus"></span></button>
+              <button class="acro__row" type="button" aria-expanded="false"><span class="acro__letter">V</span><span class="acro__body"><span class="acro__word">Vocal</span><span class="acro__text"><span>Members speak up for each other, recommending trusted businesses to their own customers, friends and networks.</span></span></span><span class="acro__toggle" data-icon="plus"></span></button>
+              <button class="acro__row" type="button" aria-expanded="false"><span class="acro__letter">B</span><span class="acro__body"><span class="acro__word">Business</span><span class="acro__text"><span>Every meeting and connection is aimed at real business: referrals, collaborations and growth for every member.</span></span></span><span class="acro__toggle" data-icon="plus"></span></button>
+            </div>
+            <p class="sublabel reveal">Our values</p>
+            <div class="vgrid" id="values"></div>
+          </div>
+
+          <aside class="glance reveal" style="--d:.1s">
+            <div class="glance__head">
+              <span class="tile tile--glass" data-icon="building"></span>
+              <div><h3>LVB Pluto at a glance</h3><span>Chapter profile</span></div>
+            </div>
+            <dl class="glance__list">
+              <div class="glance__row"><span class="tile tile--sm" data-icon="pin"></span><div><dt>Chapter</dt><dd>LVB Pluto, Vadodara</dd></div></div>
+              <div class="glance__row"><span class="tile tile--sm" data-icon="globe"></span><div><dt>Part of</dt><dd>LVB Vadodara · LVB India</dd></div></div>
+              <div class="glance__row"><span class="tile tile--sm" data-icon="calendar"></span><div><dt>Meetings</dt><dd>Every 15 days</dd></div></div>
+              <div class="glance__row"><span class="tile tile--sm" data-icon="users"></span><div><dt>Members</dt><dd><span id="glanceMembers">10</span> across <span id="glanceCats">6</span> industries</dd></div></div>
+              <div class="glance__row"><span class="tile tile--sm" data-icon="award"></span><div><dt>Running since</dt><dd>4+ years</dd></div></div>
+            </dl>
+            <div class="glance__mission">
+              <p class="label">Our mission</p>
+              <p>To develop every businessman personally or socially who wants to enhance their business.</p>
+            </div>
+            <a class="glance__link" href="https://www.lvb-india.com/" target="_blank" rel="noopener">Learn more about LVB India <span data-icon="arrow"></span></a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STATS BAND ============ -->
+    <section class="statsband" aria-label="LVB in numbers">
+      <div class="container">
+        <div class="stats" id="stats"></div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="section how" id="how" data-section="how">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="label">What we do</p>
+          <h2 class="h2">How the chapter works</h2>
+          <p class="lead">Five things every LVB Pluto member takes part in. Select a step to see what happens.</p>
+        </div>
+        <div class="cycle reveal" id="cycle">
+          <div class="cycle__tabs" id="cycleTabs" role="tablist" aria-label="Steps"></div>
+          <div class="cycle__panel" id="cyclePanel" role="tabpanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MEMBERS ============ -->
+    <section class="section members" id="members" data-section="members">
+      <div class="container">
+        <div class="section-head section-head--row">
+          <div class="reveal">
+            <p class="label">Members</p>
+            <h2 class="h2">Meet the people behind <span class="grad">Pluto</span></h2>
+            <p class="lead">Each member represents a business category in the chapter. Find the right person, see what they do and ask for an introduction.</p>
+          </div>
+          <div class="members__total reveal">
+            <span class="members__total-n" id="membersTotal">10</span>
+            <span>Members across<br><b id="catTotal">6</b> industries</span>
+          </div>
+        </div>
+
+        <div class="stories" id="stories" aria-label="Quick view"></div>
+
+        <div class="toolbar" id="toolbar">
+          <label class="search-field">
+            <span data-icon="search"></span>
+            <input type="search" id="memberSearch" placeholder="Search name, business or category" autocomplete="off">
+          </label>
+          <div class="seg" role="tablist" aria-label="View">
+            <button class="seg__btn is-active" data-view="grid" type="button"><span data-icon="grid"></span>Grid</button>
+            <button class="seg__btn" data-view="list" type="button"><span data-icon="list"></span>List</button>
+          </div>
+          <div class="chips" id="chips"></div>
+        </div>
+
+        <p class="count" id="memberCount"></p>
+        <div class="mgrid" id="memberGrid"></div>
+        <div class="empty" id="memberEmpty" hidden>
+          <span class="tile" data-icon="search"></span>
+          <p>No member matches that search.</p>
+          <button class="btn btn--secondary btn--sm" id="clearFilters" type="button">Clear filters</button>
+        </div>
+        <div class="more-row"><a href="members.html" class="btn btn--secondary">Open the full member directory <span class="btn__ic" data-icon="arrow"></span></a></div>
+      </div>
+    </section>
+
+    <!-- ============ CATEGORY MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true"><div class="marquee__track" id="marquee"></div></div>
+
+    <!-- ============ LEADERSHIP ============ -->
+    <section class="section leaders" id="leadership" data-section="leadership">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <p class="label">Leadership</p>
+          <h2 class="h2">The team that leads the chapter</h2>
+          <p class="lead">Directors of LVB Vadodara guide the chapter, and the LVB Pluto leadership team runs it together with the members.</p>
+        </div>
+        <div class="org">
+          <div class="org__tier reveal">
+            <p class="org__label"><span><span data-icon="award"></span>Directors · LVB Vadodara</span></p>
+            <div class="org__row" id="orgDirectors"></div>
+          </div>
+          <div class="org__link" aria-hidden="true"></div>
+          <div class="org__tier reveal">
+            <p class="org__label"><span><span data-icon="users"></span>Leadership team · LVB Pluto</span></p>
+            <div class="org__row" id="orgLT"></div>
+          </div>
+        </div>
+        <div class="more-row"><a href="leadership.html" class="btn btn--secondary">Meet the leadership team <span class="btn__ic" data-icon="arrow"></span></a></div>
+      </div>
+    </section>
+
+    <!-- ============ DIRECTORS' MESSAGES ============ -->
+    <section class="section messages" id="messages" data-section="leadership">
+      <div class="container">
+        <div class="section-head section-head--row reveal">
+          <div>
+            <p class="label">From the directors</p>
+            <h2 class="h2">A message to members and visitors</h2>
+          </div>
+          <div class="msg__tabs" id="msgTabs" role="tablist" aria-label="Messages"></div>
+        </div>
+        <div class="msg reveal" id="msgCard"></div>
+      </div>
+    </section>
+
+    <!-- ============ EVENTS ============ -->
+    <section class="section events" id="events" data-section="events">
+      <div class="container">
+        <div class="section-head section-head--row">
+          <div class="reveal">
+            <p class="label">Events</p>
+            <h2 class="h2">Recent chapter events</h2>
+          </div>
+          <a class="link reveal" href="events.html">View all events <span data-icon="arrow"></span></a>
+        </div>
+        <div class="egrid" id="eventsTrack"></div>
+      </div>
+    </section>
+
+    <!-- ============ VISIT ============ -->
+    <section class="section visit" id="visit" data-section="visit">
+      <div class="container">
+        <div class="visit__card reveal">
+          <div class="visit__info">
+            <p class="label label--light">Visit us</p>
+            <h2 class="h2 h2--light">Attend a meeting as our guest</h2>
+            <p class="lead lead--light">See how referrals work and meet members from different industries. Tell us about your business and the chapter team will reserve a seat for you.</p>
+            <ul class="visit__list">
+              <li><span class="tile tile--glass" data-icon="edit"></span><div><b>Share your details</b><span>Takes less than a minute</span></div></li>
+              <li><span class="tile tile--glass" data-icon="phone"></span><div><b>We call to confirm</b><span>Date and venue of the next meeting</span></div></li>
+              <li><span class="tile tile--glass" data-icon="users"></span><div><b>Attend and connect</b><span>Introduce your business to the room</span></div></li>
+            </ul>
+          </div>
+          <div class="visit__form">
+            <form id="visitForm" novalidate>
+              <h3 class="visit__title">Request a seat</h3>
+              <div class="form-row">
+                <div class="field"><label for="fName">Full name *</label><div class="input"><span data-icon="user"></span><input id="fName" name="name" required placeholder="Your name"></div></div>
+                <div class="field"><label for="fPhone">Phone *</label><div class="input"><span data-icon="phone"></span><input id="fPhone" name="phone" type="tel" required placeholder="+91"></div></div>
+              </div>
+              <div class="field"><label for="fEmail">Email</label><div class="input"><span data-icon="mail"></span><input id="fEmail" name="email" type="email" placeholder="you@business.com"></div></div>
+              <div class="field"><label for="fBiz">Business name</label><div class="input"><span data-icon="briefcase"></span><input id="fBiz" name="business" placeholder="Company and what you do"></div></div>
+              <div class="field"><label for="fMeet">Member you'd like to meet <em>(optional)</em></label><div class="input"><span data-icon="users"></span><input id="fMeet" name="meet" placeholder="e.g. Ankit Parikh"></div></div>
+              <button class="btn btn--primary btn--block" type="submit">Request a seat <span class="btn__ic" data-icon="arrow"></span></button>
+            </form>
+            <div class="formcard__done" id="formDone" hidden>
+              <span class="tile tile--lg" data-icon="check"></span>
+              <h3 id="doneTitle">Thank you.</h3>
+              <p>The chapter team will call you to confirm the date and venue of the next meeting.</p>
+              <button class="btn btn--secondary btn--sm" id="formReset" type="button">Send another request</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

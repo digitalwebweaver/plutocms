@@ -1,0 +1,6 @@
+allowBuilds:
+  esbuild: true
+  msgpackr-extract: false
+overrides:
+  postcss: '>=8.5.23'
+shellEmulator: true

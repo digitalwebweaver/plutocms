@@ -1,0 +1,6 @@
+{
+  // Scripts run with tsx outside Next.js, which forces "jsx": "preserve" in tsconfig.json.
+  // The modern JSX transform lets them render React Email templates.
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "jsx": "react-jsx" }
+}
