@@ -222,6 +222,18 @@
 
 ## What's next
 
+**Deployed (2026-12-11, owner request, ahead of the 7B sign-off):** the production stack runs on the shared VPS 208.87.135.37 (`proprail-vps`) in `/opt/plutocms` at **https://lvbpluto.208-87-135-37.sslip.io**. It has its own containers: web, worker, MariaDB 10.11, Redis, SeaweedFS, ClamAV and a Mailpit catch-all. nginx proxies to 127.0.0.1:2093 with a certbot certificate. Other apps on the server were not touched. Details: `deploy/README.md`.
+- **Go live:** the owner sets the lvbpluto.com and www A records → 208.87.135.37, then runs `sudo bash /opt/plutocms/go-live.sh`.
+- **Super Admin:** admin@digitalwebweaver.com. The temporary password was given to the owner and removed from `.env`; 2FA is set at first login.
+- **Fixes found by the deploy:**
+  - `getChapter()` reads headers before the DB, so the image builds without a database.
+  - mysql2 `jsonStrings: true`: MariaDB 10.5+ and MySQL 8 flag JSON columns and the driver parsed them twice.
+- **Open:**
+  - real email in Settings → Email delivery (until then mail goes to the catch-all);
+  - an off-server copy of backups;
+  - real LT term dates (Q17; the badges use roster-derived dates);
+  - CI checks on PRs.
+
 **7B** — end-to-end acceptance (local): the owner walks through every role's journeys, then the **development-complete sign-off**. Owner items still open:
 - approve the privacy notice wording (D94);
 - store the backup key (D95);

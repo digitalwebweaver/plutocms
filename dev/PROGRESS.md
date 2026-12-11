@@ -86,9 +86,9 @@ Mark a sub-phase ✅ only when its acceptance criteria **and** smoke test pass. 
 
 | Sub-phase | Title | Status | Date | Notes |
 |---|---|---|---|---|
-| 8A | Repository and CI (first commit) | ⬜ | | Needs GitHub repo; D7 decision |
+| 8A | Repository and CI (first commit) | 🟡 | 2026-12-11 | Public repo digitalwebweaver/plutocms; GitHub Action builds the image to GHCR. Full CI checks (lint/tests on PRs) not yet |
 | 8B | Staging and monitoring | ⬜ | | Needs Q7 hosting, VPS access, Sentry |
-| 8C | Production infrastructure and data migration | ⬜ | | Needs Q3 domain, Cloudflare, R2, SES |
+| 8C | Production infrastructure and data migration | 🟡 | 2026-12-11 | Running on the shared VPS (/opt/plutocms) at the test address; real roster imported. Waiting: lvbpluto.com A record → `go-live.sh`; real email (admin setting) |
 | 8D | Pilot with 5 members | ⬜ | | |
 | 8E | Production rollout | ⬜ | | |
 

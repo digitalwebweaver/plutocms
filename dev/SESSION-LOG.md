@@ -20,6 +20,37 @@ Append-only. Newest entry on top. One entry per session, using this format:
 
 ---
 
+## 2026-12-11 — Phase 8 (early): deployed to the VPS
+
+### Done
+- **GitHub:** the owner asked to upload. Public repo `digitalwebweaver/plutocms`; `roster/` is kept out (real member data); no Claude attribution. README rewritten with screenshots from the fictional test roster.
+- **Deployment files:**
+  - `Dockerfile` (one image for web, worker and scripts);
+  - `.github/workflows/deploy.yml` (builds on GitHub and pushes to GHCR, so the shared VPS never builds);
+  - `deploy/docker-compose.yml`, `deploy/.env.example`, `deploy/nginx.conf`, `deploy/go-live.sh`, `deploy/README.md`.
+- **Server** (shared VPS, about 30 other apps, none touched):
+  - `/opt/plutocms`, with secrets generated on the server;
+  - containers `plutocms_*`, only `127.0.0.1:2093` published;
+  - one new nginx site and a certbot certificate for `lvbpluto.208-87-135-37.sslip.io`;
+  - migrations, buckets and the real roster seed (16 members) done;
+  - Super Admin admin@digitalwebweaver.com.
+- **Bugs found and fixed:**
+  - the build crashed without a DB (`getChapter` opened the DB before `headers()`);
+  - JSON columns were double-parsed on MariaDB 10.11 / MySQL 8 (`jsonStrings: true` in `src/db/index.ts`).
+- **Database:** MariaDB 10.11 in production instead of MySQL 8. It is the engine the app was built and tested on, and its client gives `mysqldump` for backups.
+- **Verification:**
+  - `pnpm typecheck` ✓, unit 313 passed;
+  - live: `/`, `/members`, `/about`, `/leadership`, `/events`, `/gallery`, `/contact`, `/login`, `/sitemap.xml`, `/robots.txt` and a member page all 200; `/api/health` ok;
+  - worker ready;
+  - phone-size screenshots fine;
+  - the other sites on the server still 200.
+- **Not run:** the full smoke suite against the live server. It creates test members, so it runs only against a throwaway database.
+
+### Next
+- Owner tests on the test address (7B walkthrough), sets the A records, then runs `go-live.sh`. After that: real email settings, off-server backup copy, Rich Results Test and PageSpeed on the live domain.
+
+---
+
 ## 2026-12-10 — Phase 7A: Security review, backups, restore test
 
 ### Done
