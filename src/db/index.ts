@@ -13,6 +13,9 @@ export function createPool(url: string) {
     charset: 'UTF8MB4_UNICODE_CI',
     timezone: 'Z',
     dateStrings: ['DATE'],
+    // JSON always arrives as text, parsed once by the json() column type. MySQL 8 and MariaDB 10.5+
+    // flag JSON columns and mysql2 would parse them itself (a JSON string value then fails to parse twice).
+    jsonStrings: true,
     connectionLimit: 10,
   });
   // Session time zone UTC too: CURRENT_TIMESTAMP defaults and NOW() must match the driver's 'Z'
