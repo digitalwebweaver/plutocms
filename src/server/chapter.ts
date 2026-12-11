@@ -7,4 +7,8 @@ import { findChapterForHost } from './services/chapters';
 export type { Chapter } from './services/chapters';
 
 /** Current request's chapter, cached per request. */
-export const getChapter = cache(async () => findChapterForHost(getDb(), (await headers()).get('host')));
+// Read the request first: during `next build` headers() marks the page dynamic before any DB access.
+export const getChapter = cache(async () => {
+  const host = (await headers()).get('host');
+  return findChapterForHost(getDb(), host);
+});
