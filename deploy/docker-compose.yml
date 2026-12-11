@@ -1,0 +1,89 @@
+# Production stack on the shared VPS: /opt/plutocms (see deploy/README.md).
+# Isolated: own network, own database/redis/storage. Only the web app is published, on 127.0.0.1:2093 for nginx.
+name: plutocms
+
+x-app: &app
+  image: ghcr.io/digitalwebweaver/plutocms:latest
+  env_file: .env
+  restart: unless-stopped
+  depends_on:
+    db: { condition: service_healthy }
+    redis: { condition: service_healthy }
+    s3: { condition: service_started }
+
+services:
+  web:
+    <<: *app
+    container_name: plutocms_web
+    ports: ['127.0.0.1:2093:3000']
+    mem_limit: 1g
+
+  worker:
+    <<: *app
+    container_name: plutocms_worker
+    command: ['pnpm', 'exec', 'tsx', '--tsconfig', 'tsconfig.scripts.json', 'src/worker.ts']
+    mem_limit: 768m
+
+  # MariaDB: the database the whole app was built and tested on (plan/02 compatibility rules cover MySQL 8 too).
+  db:
+    image: mariadb:10.11
+    container_name: plutocms_db
+    restart: unless-stopped
+    command:
+      [
+        '--character-set-server=utf8mb4',
+        '--collation-server=utf8mb4_unicode_ci',
+        '--innodb-buffer-pool-size=256M',
+      ]
+    environment:
+      MARIADB_DATABASE: plutocms
+      MARIADB_USER: plutocms
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      TZ: Asia/Kolkata
+    volumes: [./data/db:/var/lib/mysql]
+    healthcheck:
+      test: ['CMD', 'healthcheck.sh', '--connect', '--innodb_initialized']
+      interval: 10s
+      retries: 30
+    mem_limit: 768m
+
+  redis:
+    image: redis:7-alpine
+    container_name: plutocms_redis
+    restart: unless-stopped
+    command: ['redis-server', '--appendonly', 'yes', '--maxmemory-policy', 'noeviction']
+    volumes: [./data/redis:/data]
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 10s
+      retries: 30
+    mem_limit: 256m
+
+  # S3-compatible file storage (Q15: no Cloudflare R2). Same API the app uses locally.
+  s3:
+    image: chrislusf/seaweedfs:latest
+    container_name: plutocms_s3
+    restart: unless-stopped
+    command: ['server', '-dir=/data', '-s3', '-s3.port=8333', '-s3.config=/etc/seaweedfs/s3.json']
+    volumes:
+      - ./data/s3:/data
+      - ./s3.json:/etc/seaweedfs/s3.json:ro
+    mem_limit: 512m
+
+  # PDF virus scanning (NFR-SEC-006). Takes a few minutes to load signatures on first start.
+  clamav:
+    image: clamav/clamav:stable
+    container_name: plutocms_clamav
+    restart: unless-stopped
+    volumes: [./data/clamav:/var/lib/clamav]
+    mem_limit: 1536m
+
+  # Catch-all inbox until the Super Admin sets real email in Settings → Email delivery.
+  # View it through an SSH tunnel: ssh -L 8025:127.0.0.1:8025 proprail-vps (port published to localhost only).
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: plutocms_mailpit
+    restart: unless-stopped
+    ports: ['127.0.0.1:8026:8025']
+    mem_limit: 128m

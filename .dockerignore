@@ -1,0 +1,17 @@
+node_modules
+.next*
+.git
+.data
+.tools
+.env*
+!.env.example
+roster
+test-results
+playwright-report
+coverage
+.lighthouseci*
+*.tsbuildinfo
+dev
+plan
+requirements
+docs
