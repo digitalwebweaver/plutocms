@@ -6,7 +6,7 @@ import { type ReactNode, useEffect, useState } from 'react';
 import { Icon } from '@/components/ui/icon';
 import type { RosterMember } from '@/server/services/chapter-home';
 import { toast } from './chrome';
-import { BizLogo, ContactButtons, Ph, catIcon } from './parts';
+import { ContactButtons, Ph, catIcon } from './parts';
 
 /**
  * Directory toolbar + cards (html/js/pages/members.js). Search asks the server (it also matches taglines
@@ -219,7 +219,6 @@ export function DirectoryGrid({
                   {m.name}
                 </Link>
                 <span className="dcard__biz">
-                  <BizLogo business={m.businessName} className="blogo--xs" />
                   <span>{m.businessName}</span>
                 </span>
               </div>
@@ -233,7 +232,7 @@ export function DirectoryGrid({
               </button>
             </div>
             <div className="dcard__body">
-              {(m.category || m.city) && (
+              {m.category && (
                 <div className="dcard__tags">
                   {m.category && (
                     <span className="dcard__tag">
@@ -241,7 +240,6 @@ export function DirectoryGrid({
                       {m.category}
                     </span>
                   )}
-                  {m.city && <span className="dcard__tag dcard__tag--soft">{m.city}</span>}
                 </div>
               )}
               {m.tagline && <p className="dcard__about">{m.tagline}</p>}

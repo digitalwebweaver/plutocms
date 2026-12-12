@@ -126,15 +126,13 @@ export async function seedReal(db: Db, chapterId: number, dir = 'roster') {
       .from(chapterTeams)
       .where(and(eq(chapterTeams.chapterId, chapterId), eq(chapterTeams.name, name)));
     if (!have)
-      await db
-        .insert(chapterTeams)
-        .values({
-          chapterId,
-          name,
-          position: 20 + i,
-          leadTitle: `${name} Co-ordinator`,
-          memberTitle: `${name} Team`,
-        });
+      await db.insert(chapterTeams).values({
+        chapterId,
+        name,
+        position: 20 + i,
+        leadTitle: `${name} Co-ordinator`,
+        memberTitle: `${name} Team`,
+      });
   }
   const teams = await db.select().from(chapterTeams).where(eq(chapterTeams.chapterId, chapterId));
 
@@ -189,7 +187,6 @@ export async function seedReal(db: Db, chapterId: number, dir = 'roster') {
       avatarMediaId,
       logoMediaId,
       designation: null,
-      tagline: `${m.category} in Vadodara`,
       contact: { phones: [{ number: m.phone, public: true, whatsapp: true }], email, emailPublic: true },
     };
     for (const state of ['draft', 'published'] as const) {
