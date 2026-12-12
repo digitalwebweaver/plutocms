@@ -10,7 +10,7 @@ import { listings } from './directory';
 const STATIC_PAGES = [
   '/',
   '/about-us',
-  '/leadership',
+  '/leadership-team',
   '/chapter-members',
   '/events',
   '/gallery',

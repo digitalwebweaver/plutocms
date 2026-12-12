@@ -419,7 +419,7 @@ export function Leadership({ directors, leadership }: { directors: Director[]; l
         <Org directors={directors} leadership={leadership} />
         {/* Chapter teams: on /leadership only (owner, 2026-12-10). */}
         <div className="more-row">
-          <Link href="/leadership" className="btn btn--secondary">
+          <Link href="/leadership-team" className="btn btn--secondary">
             Meet the leadership team{' '}
             <span className="btn__ic">
               <Icon name="arrow" />

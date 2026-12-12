@@ -49,7 +49,7 @@ test('public screens at every width @responsive', async ({ page }, info) => {
     [
       '/',
       '/about-us',
-      '/leadership',
+      '/leadership-team',
       '/chapter-members',
       `/${m?.slug}`,
       '/events',

@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   title: { absolute: 'Leadership · LVB Pluto, Vadodara' },
   description:
     'Directors of LVB Vadodara guide the chapter, and the LVB Pluto leadership team runs it together with the members.',
-  alternates: { canonical: '/leadership' },
+  alternates: { canonical: '/leadership-team' },
 };
 
 /** html/leadership.html: org chart, leader profiles, directors' messages (+ chapter teams, FR-TEAM-006). */

@@ -1,5 +1,21 @@
 import type { NextConfig } from 'next';
 
+/** Old site /member/<id> → member slug here, matched by name on 2026-12-12 (the other old ids are former members). */
+const OLD_MEMBER_PAGES: Record<number, string> = {
+  2: 'gridz-design-studio',
+  6: 'meetsun-renewable-technology',
+  7: 'jupiter-wealth',
+  8: 'pixelbird',
+  11: 'lalabhai-jewellers',
+  14: 'craftnest',
+  19: 'sri-financial-services',
+  22: 'hs-fincorp',
+  24: 'murti-construction-and-interior',
+  25: 'the-beauty-town',
+  29: 'cherish-events-by-meghna',
+  35: 'digital-webweaver',
+};
+
 const nextConfig: NextConfig = {
   output: 'standalone',
   // Smoke builds use their own folder so a running `next dev` (same .next) can't corrupt them.
@@ -26,6 +42,16 @@ const nextConfig: NextConfig = {
     { source: '/members/:listing', destination: '/chapter-members/:listing', statusCode: 301 },
     { source: '/about', destination: '/about-us', statusCode: 301 },
     { source: '/contact', destination: '/contact-us', statusCode: 301 },
+    { source: '/leadership', destination: '/leadership-team', statusCode: 301 },
+    // The old site's numbered pages (indexed by Google): members still in the chapter go to their page
+    // (a later slug change is handled by slug history); everyone else and every event to the list.
+    ...Object.entries(OLD_MEMBER_PAGES).map(([id, slug]) => ({
+      source: `/member/${id}`,
+      destination: `/${slug}`,
+      statusCode: 301 as const,
+    })),
+    { source: '/member/:id', destination: '/chapter-members', statusCode: 301 },
+    { source: '/event/:id', destination: '/events', statusCode: 301 },
   ],
   // forbidden() → app/forbidden.tsx with HTTP 403 (FR-AUTH-008)
   experimental: {

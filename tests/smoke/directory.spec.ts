@@ -35,6 +35,10 @@ test('directory lists public members only; category pages and member links work 
     ['/members/technology', '/chapter-members/technology'],
     ['/about', '/about-us'],
     ['/contact', '/contact-us'],
+    ['/leadership', '/leadership-team'],
+    ['/member/2', '/gridz-design-studio'],
+    ['/member/1', '/chapter-members'],
+    ['/event/3', '/events'],
   ]) {
     const res = await request.get(from, { maxRedirects: 0 });
     expect(res.status(), from).toBe(301);
