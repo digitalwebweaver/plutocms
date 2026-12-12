@@ -78,8 +78,11 @@ test('tab bar: 5 tabs for a member, 6 for the LT; sidebar on desktop @smoke', as
       await expect(tabbar.getByRole('link')).toHaveCount(n);
       await expect(sidebar).toBeHidden();
     } else {
+      // Desktop lists every area the person may open, grouped (owner request 2026-12-12).
       await expect(sidebar).toBeVisible();
-      await expect(sidebar.getByRole('link')).toHaveCount(n);
+      await expect(sidebar.getByRole('link', { name: 'My Page' })).toBeVisible();
+      await expect(sidebar.getByRole('link', { name: 'View website' })).toBeVisible();
+      await expect(sidebar.getByRole('link', { name: 'Members', exact: true })).toHaveCount(n === 6 ? 1 : 0);
       await expect(tabbar).toBeHidden();
     }
   }

@@ -8,7 +8,10 @@ const loginAs = (page: Page, email: string) => logIn(page, email, FIXTURE_PASSWO
 
 test('President opens LT terms from the dashboard and sees the current team @smoke', async ({ page }) => {
   await loginAs(page, 'president@test.local');
-  await page.getByRole('link', { name: /LT terms/ }).click();
+  await page
+    .getByRole('main')
+    .getByRole('link', { name: /LT terms/ })
+    .click();
   await expect(page).toHaveURL('/lt/terms');
   await expect(page.getByRole('heading', { name: 'Leadership team terms' })).toBeVisible();
   for (const name of ['Dr. Suhani Nayak', 'Test Secretary', 'Test Treasurer']) {

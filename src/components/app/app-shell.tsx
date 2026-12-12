@@ -8,6 +8,7 @@ import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 import { Icon, type IconName } from '@/components/ui/icon';
 import { Toaster } from '@/components/ui/toast';
+import type { Nav, NavGroup } from './nav';
 import { InstallPrompt, OfflineBanner, ServiceWorker, ViewTransitions } from './pwa';
 
 export type AppTab = {
@@ -18,10 +19,20 @@ export type AppTab = {
   badge?: number;
   /** Match the path exactly (e.g. Home at /app shouldn't light up on /app/page). */
   exact?: boolean;
+  /** Open in a new tab (View website). */
+  newTab?: boolean;
+  /** Lights up when no other tab matches (the "More" tab). */
+  fallback?: boolean;
 };
 
-const isActive = (path: string, t: AppTab) =>
-  t.exact ? path === t.href : path === t.href || path.startsWith(`${t.href}/`);
+const matches = (path: string, t: AppTab) =>
+  !t.newTab && (t.exact ? path === t.href : path === t.href || path.startsWith(`${t.href}/`));
+
+/** The one item to light up: the longest matching address (Settings vs Settings → Email templates). */
+function activeHref(path: string, items: AppTab[]) {
+  const hit = items.filter((t) => matches(path, t)).sort((a, b) => b.href.length - a.href.length)[0];
+  return hit?.href ?? items.find((t) => t.fallback)?.href;
+}
 
 function Badge({ n, className }: { n?: number; className?: string }) {
   if (!n) return null;
@@ -40,7 +51,7 @@ function Badge({ n, className }: { n?: number; className?: string }) {
 
 /** Mobile bottom tab bar (< 1024px). Active: brand colour + gold dot (design.md §4). */
 export function BottomTabBar({ tabs }: { tabs: AppTab[] }) {
-  const path = usePathname();
+  const active = activeHref(usePathname(), tabs);
   return (
     <nav
       aria-label="Main"
@@ -49,7 +60,7 @@ export function BottomTabBar({ tabs }: { tabs: AppTab[] }) {
     >
       <ul className="grid" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
         {tabs.map((t) => {
-          const on = isActive(path, t);
+          const on = t.href === active;
           return (
             <li key={t.href}>
               <Link
@@ -86,15 +97,18 @@ export function BottomTabBar({ tabs }: { tabs: AppTab[] }) {
   );
 }
 
-/** Desktop sidebar (≥ 1024px). */
-export function Sidebar({ tabs, user }: { tabs: AppTab[]; user: { name: string; role: string } }) {
-  const path = usePathname();
+/** Desktop sidebar (≥ 1024px): every area, grouped by job. */
+export function Sidebar({ groups, user }: { groups: NavGroup[]; user: { name: string; role: string } }) {
+  const active = activeHref(
+    usePathname(),
+    groups.flatMap((g) => g.items),
+  );
   return (
     <aside
       data-chrome="sidebar"
       className="sticky top-0 hidden h-dvh flex-col bg-brand-deep text-white lg:flex"
     >
-      <div className="px-6 pt-7 pb-6">
+      <div className="px-6 pt-7 pb-5">
         <Image
           src="/brand/logo.png"
           alt="LVB Vadodara | Pluto"
@@ -104,34 +118,45 @@ export function Sidebar({ tabs, user }: { tabs: AppTab[]; user: { name: string; 
           priority
         />
       </div>
-      <nav aria-label="Main" className="flex-1 overflow-y-auto px-3">
-        <ul className="flex flex-col gap-1">
-          {tabs.map((t) => {
-            const on = isActive(path, t);
-            return (
-              <li key={t.href}>
-                <Link
-                  href={t.href}
-                  aria-current={on ? 'page' : undefined}
-                  className={cn(
-                    'relative flex min-h-11 items-center gap-3 rounded-input px-3 text-[15px] font-semibold transition-colors',
-                    on ? 'bg-white/12 text-white' : 'text-on-dark hover:bg-white/6 hover:text-white',
-                  )}
-                >
-                  {on && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute top-2 bottom-2 left-0 w-[3px] rounded-full bg-accent"
-                    />
-                  )}
-                  <Icon name={t.icon} className="text-xl" />
-                  <span className="flex-1">{t.label}</span>
-                  <Badge n={t.badge} />
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+      <nav aria-label="Main" className="flex-1 overflow-y-auto px-3 pb-3">
+        {groups.map((g, gi) => (
+          <div key={g.title ?? gi} className={cn(gi > 0 && 'mt-4')}>
+            {g.title && (
+              <p className="px-3 pb-1.5 text-[11px] font-bold tracking-[0.08em] text-on-dark/70 uppercase">
+                {g.title}
+              </p>
+            )}
+            <ul className="flex flex-col gap-0.5">
+              {g.items.map((t) => {
+                const on = t.href === active;
+                return (
+                  <li key={t.href}>
+                    <Link
+                      href={t.href}
+                      aria-current={on ? 'page' : undefined}
+                      {...(t.newTab && { target: '_blank', rel: 'noopener' })}
+                      className={cn(
+                        'relative flex min-h-10 items-center gap-3 rounded-input px-3 text-[14.5px] font-semibold transition-colors',
+                        on ? 'bg-white/12 text-white' : 'text-on-dark hover:bg-white/6 hover:text-white',
+                      )}
+                    >
+                      {on && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute top-2 bottom-2 left-0 w-[3px] rounded-full bg-accent"
+                        />
+                      )}
+                      <Icon name={t.icon} className="text-[19px]" />
+                      <span className="flex-1">{t.label}</span>
+                      <Badge n={t.badge} />
+                      {t.newTab && <span className="sr-only"> (opens in a new tab)</span>}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
       </nav>
       <div className="m-3 flex items-center gap-3 rounded-card bg-white/8 p-3">
         <span className="inline-flex size-10 flex-none items-center justify-center rounded-full bg-grad font-bold">
@@ -197,17 +222,18 @@ export function AppPage({
 
 /** Full logged-in layout: sidebar ≥ 1024px, bottom tab bar below (plan/11 §3). */
 export function AppShell({
-  tabs,
+  nav,
   user,
   children,
 }: {
-  tabs: AppTab[];
+  nav: Nav;
   user: { name: string; role: string };
   children: ReactNode;
 }) {
+  const { tabs, groups } = nav;
   return (
     <div data-app-shell className="min-h-dvh bg-tint lg:grid lg:grid-cols-[264px_minmax(0,1fr)]">
-      <Sidebar tabs={tabs} user={user} />
+      <Sidebar groups={groups} user={user} />
       <div className="flex min-h-dvh min-w-0 flex-col pb-[calc(64px+var(--sab))] lg:pb-0">{children}</div>
       <BottomTabBar tabs={tabs} />
       <OfflineBanner />

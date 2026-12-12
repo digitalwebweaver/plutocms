@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { tabsFor } from '@/components/app/nav';
+import { navFor, NAV_PERMISSIONS } from '@/components/app/nav';
 import { canEnter, roleHome, roleLabel, type Actor } from '@/server/auth/actor';
 import { safeNext } from '@/server/auth/redirect';
 
@@ -69,14 +69,14 @@ describe('safeNext (open-redirect safe deep links)', () => {
 
 describe('tabs (FR-APP-002)', () => {
   it('gives members 5 tabs and LT 6 (adds Chapter)', () => {
-    expect(tabsFor(member).map((t) => t.label)).toEqual([
+    expect(navFor(member).tabs.map((t) => t.label)).toEqual([
       'Home',
       'My Page',
       'Enquiries',
       'Insights',
       'Profile',
     ]);
-    expect(tabsFor(president).map((t) => t.label)).toEqual([
+    expect(navFor(president).tabs.map((t) => t.label)).toEqual([
       'Home',
       'My Page',
       'Enquiries',
@@ -84,5 +84,35 @@ describe('tabs (FR-APP-002)', () => {
       'Chapter',
       'Profile',
     ]);
+  });
+});
+
+describe('sidebar groups (owner request 2026-12-12)', () => {
+  const labels = (g: { items: { label: string }[] }) => g.items.map((i) => i.label);
+  it('Super Admin: Members first in People, a More tab on phones, every area in the sidebar', () => {
+    const admin = { ...member, isSuperAdmin: true, ltRoles: [] };
+    const nav = navFor(admin);
+    expect(nav.tabs.map((t) => t.label)).toEqual(['Dashboard', 'Members', 'Approvals', 'Settings', 'More']);
+    expect(nav.groups.map((g) => g.title)).toEqual([
+      'Overview',
+      'People',
+      'Chapter',
+      'Reports',
+      'Site',
+      'Account',
+    ]);
+    expect(nav.groups[1]?.items[0]?.label).toBe('Members');
+    expect(nav.groups.flatMap(labels)).toContain('Activity log');
+  });
+  it('LT see only the chapter areas they may open', () => {
+    const nav = navFor(president, {
+      can: new Set(['profile.edit.any', 'approval.act'] as const),
+      counts: { approvals: 3 },
+    });
+    const all = nav.groups.flatMap((g) => g.items);
+    expect(all.map((i) => i.label)).toEqual(expect.arrayContaining(['Members', 'Approvals', 'My Page']));
+    expect(all.map((i) => i.label)).not.toContain('Activity log');
+    expect(all.find((i) => i.label === 'Approvals')?.badge).toBe(3);
+    expect(NAV_PERMISSIONS.length).toBe(11);
   });
 });

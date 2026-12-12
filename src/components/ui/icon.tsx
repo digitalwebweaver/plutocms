@@ -320,6 +320,20 @@ const paths = {
       <path d="M7 5h10M7 9h10M9 5c3.5 0 5 1.5 5 4s-2 4-5 4H7l7 6" />
     </>
   ),
+  copy: (
+    <>
+      <rect x="8.5" y="8.5" width="11" height="11" rx="2" />
+      <path d="M15.5 8.5V6.5a2 2 0 00-2-2h-7a2 2 0 00-2 2v7a2 2 0 002 2h2" />
+    </>
+  ),
+  more: (
+    <>
+      <rect x="4" y="4" width="6.5" height="6.5" rx="1.5" />
+      <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" />
+      <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" />
+      <path d="M16.75 13.5v6.5M13.5 16.75H20" />
+    </>
+  ),
   download: (
     <>
       <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />

@@ -1,11 +1,12 @@
 import type { Metadata, Route } from 'next';
 import Link from 'next/link';
 import { AppBar, AppPage } from '@/components/app/app-shell';
+import { InviteLinkButton } from '@/components/app/invite-link';
 import { buttonClass } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/feedback';
 import { Icon } from '@/components/ui/icon';
-import { StatusPill } from '@/components/ui/pills';
+import { StatusPill, type Status } from '@/components/ui/pills';
 import { memberPill } from '@/components/app/member-status';
 import { StackTable } from '@/components/ui/stack-table';
 import { getDb } from '@/db';
@@ -14,14 +15,25 @@ import { requirePagePermission } from '@/server/auth/session';
 import {
   listMembers,
   memberCounts,
+  setupStage,
+  SETUP_MIN_COMPLETE,
   type MemberSort,
   type MemberStatusFilter,
+  type SetupStage,
 } from '@/server/services/members';
 import { MemberSearch } from './member-search';
 
 export const metadata: Metadata = { title: 'Members', robots: { index: false } };
 
-type Props = { searchParams: Promise<{ q?: string; status?: string; sort?: string }> };
+type Props = { searchParams: Promise<{ q?: string; status?: string; sort?: string; setup?: string }> };
+
+/** Onboarding stages (owner request 2026-12-12): who still needs a nudge to get their page going. */
+const SETUP: { key: SetupStage; label: string; pill: Status }[] = [
+  { key: 'not_joined', label: 'Not joined yet', pill: 'invited' },
+  { key: 'unpublished', label: 'Page not live', pill: 'draft' },
+  { key: 'incomplete', label: `Page under ${SETUP_MIN_COMPLETE}%`, pill: 'expiring' },
+  { key: 'ready', label: 'Ready', pill: 'published' },
+];
 
 const FILTERS: { key: MemberStatusFilter; label: string }[] = [
   { key: 'all', label: 'All' },
@@ -40,16 +52,24 @@ export default async function MembersPage({ searchParams }: Props) {
   const status = (FILTERS.some((f) => f.key === sp.status) ? sp.status : 'all') as MemberStatusFilter;
   const sort = (SORTS.includes(sp.sort as MemberSort) ? sp.sort : 'name') as MemberSort;
   const q = (sp.q ?? '').slice(0, 100);
+  const setup = SETUP.find((f) => f.key === sp.setup)?.key;
   const db = getDb();
-  const [rows, counts] = await Promise.all([
+  const [listed, counts] = await Promise.all([
     listMembers(db, actor.chapterId, { q, status, sort }),
     memberCounts(db, actor.chapterId),
   ]);
+  const staged = listed.map((r) => ({ ...r, stage: setupStage(r) }));
+  const setupCounts = Object.fromEntries(
+    SETUP.map((f) => [f.key, staged.filter((r) => r.stage === f.key).length]),
+  ) as Record<SetupStage, number>;
+  // ponytail: filtered in memory; a chapter has ~30–60 members.
+  const rows = setup ? staged.filter((r) => r.stage === setup) : staged;
   const href = (patch: Record<string, string>) => {
     const p = new URLSearchParams({
       ...(q && { q }),
       ...(status !== 'all' && { status }),
       ...(sort !== 'name' && { sort }),
+      ...(setup && { setup }),
       ...patch,
     });
     for (const [k, v] of [...p.entries()])
@@ -103,18 +123,47 @@ export default async function MembersPage({ searchParams }: Props) {
           </ul>
         </nav>
 
+        <nav aria-label="Filter by setup" className="-mx-4 mb-4 overflow-x-auto px-4 lg:mx-0 lg:px-0">
+          <ul className="flex w-max items-center gap-2">
+            <li className="pr-1 text-[13px] font-bold text-muted">Setup</li>
+            {[
+              { key: '', label: 'Any', n: staged.length },
+              ...SETUP.map((f) => ({ ...f, n: setupCounts[f.key] })),
+            ].map((f) => {
+              const on = (setup ?? '') === f.key;
+              return (
+                <li key={f.key || 'any'}>
+                  <Link
+                    href={href({ setup: f.key })}
+                    aria-current={on ? 'page' : undefined}
+                    className={cn(
+                      'inline-flex min-h-9 items-center gap-2 rounded-full border px-3.5 text-[13px] font-bold whitespace-nowrap',
+                      on
+                        ? 'border-brand-2 bg-brand-soft text-brand'
+                        : 'border-line bg-surface text-muted hover:text-ink',
+                    )}
+                  >
+                    {f.label}
+                    <span className="text-subtle tabular-nums">{f.n}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
         {rows.length === 0 ? (
           <Card>
             <EmptyState
               icon="users"
-              title={q || status !== 'all' ? 'No members match' : 'No members yet'}
+              title={q || status !== 'all' || setup ? 'No members match' : 'No members yet'}
               description={
-                q || status !== 'all'
+                q || status !== 'all' || setup
                   ? 'Try a different search or filter.'
                   : 'Add the first member to get started.'
               }
               action={
-                q || status !== 'all' ? (
+                q || status !== 'all' || setup ? (
                   <Link href="/lt/members" className={buttonClass('secondary', 'sm')}>
                     Clear filters
                   </Link>
@@ -154,7 +203,23 @@ export default async function MembersPage({ searchParams }: Props) {
                 header: 'Status',
                 cell: (r) => <StatusPill status={memberPill(r.status, r.accountStatus)} />,
               },
-              { key: 'done', header: 'Profile', numeric: true, cell: (r) => `${r.completeness}%` },
+              {
+                key: 'setup',
+                header: 'Setup',
+                cell: (r) => {
+                  const st = SETUP.find((f) => f.key === r.stage);
+                  if (!st) return <span className="text-subtle">—</span>;
+                  return (
+                    <span className="flex flex-wrap items-center gap-2">
+                      <StatusPill status={st.pill}>{st.label}</StatusPill>
+                      {r.stage !== 'not_joined' && (
+                        <span className="text-[13px] text-muted tabular-nums">{r.completeness}%</span>
+                      )}
+                      {r.stage === 'not_joined' && <InviteLinkButton memberId={r.id} label="Invite link" />}
+                    </span>
+                  );
+                },
+              },
             ]}
           />
         )}

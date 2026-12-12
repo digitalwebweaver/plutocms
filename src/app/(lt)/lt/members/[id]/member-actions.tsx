@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import type { Route } from 'next';
 import { useState, useTransition } from 'react';
+import { InviteLinkButton } from '@/components/app/invite-link';
 import { Button, buttonClass } from '@/components/ui/button';
 import { Field, Input, Textarea } from '@/components/ui/field';
 import { Icon } from '@/components/ui/icon';
@@ -112,9 +113,15 @@ export function MemberActions({
 
   return (
     <div className="flex flex-wrap gap-2">
+      {canInvite && <InviteLinkButton memberId={memberId} variant="primary" />}
       {canInvite && (
-        <Button size="sm" loading={pending} onClick={() => run(() => sendInviteAction(memberId))}>
-          <Icon name="mail" /> Send invite
+        <Button
+          size="sm"
+          variant="secondary"
+          loading={pending}
+          onClick={() => run(() => sendInviteAction(memberId))}
+        >
+          <Icon name="mail" /> Email invite
         </Button>
       )}
       {accountStatus === 'active' && (

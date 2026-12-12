@@ -226,6 +226,11 @@
 - **Live on https://lvbpluto.com since 2026-12-12:** A records point to 208.87.135.37; `go-live.sh` has run, so the certificate covers lvbpluto.com, www and the sslip address, and `BETTER_AUTH_URL=https://lvbpluto.com`. The domain's MX record was `lvbpluto.com` (mail now reaches the VPS). The owner was advised to add `mail.lvbpluto.com` → 51.195.160.112 and point MX at it, if mailboxes live on the old host.
 - **Super Admin:** admin@digitalwebweaver.com. The temporary password was given to the owner and removed from `.env`; 2FA is set at first login.
 - **Old site's indexed addresses kept (owner, 2026-12-12):** the public pages are now `/chapter-members` (with category pages `/chapter-members/<category>`), `/about-us` and `/contact-us`. The earlier `/members`, `/about`, `/contact` and `/directory` 301 to them (`next.config.ts`). The new names are reserved as member slugs. Also `/leadership-team` (`/leadership` 301s to it). The old site's `/member/<id>` pages 301 to the member's page: 12 were matched by name and listed in `next.config.ts`, and the other 22 old ids (former members) go to `/chapter-members`. `/event/<id>` goes to `/events`.
+- **Admin navigation and onboarding (owner request, 2026-12-12):**
+  - **Grouped sidebar:** Overview, People (Members first), Chapter, Reports, Site and Account (`src/components/app/nav.ts`, `src/server/nav.ts`). Items are filtered by the same permission as each page, with badges on Approvals and Visitors.
+  - **Phone tabs:** the Super Admin has 5 (Dashboard, Members, Approvals, Settings, More → `/lt/more`); LT phones keep 6 tabs.
+  - **Members "Setup" column and filters:** Not joined yet, Page not live, Page under 60%, Ready (`setupStage()`).
+  - **"Get invite link":** creates a fresh link without sending email, with Copy and WhatsApp buttons (`memberInviteLink()`, audited as `member.invite_link`).
 - **Fixes found by the deploy:**
   - `getChapter()` reads headers before the DB, so the image builds without a database.
   - mysql2 `jsonStrings: true`: MariaDB 10.5+ and MySQL 8 flag JSON columns and the driver parsed them twice.

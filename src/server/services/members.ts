@@ -8,7 +8,7 @@ import type { Actor } from '@/server/auth/actor';
 import { requirePermission } from '@/server/rbac/require';
 import { setAccountStatus } from './accounts';
 import { audit } from './audit';
-import { sendInvite } from './invites';
+import { createInvite, sendInvite } from './invites';
 import { syncMembershipStatus } from './membership';
 import { statusChanged } from './events';
 
@@ -206,6 +206,25 @@ export async function listMembers(
     .orderBy(...order);
 }
 
+/**
+ * Where a member is in getting their page going (owner request 2026-12-12): not logged in yet → page not
+ * live → under 60% complete → ready. Suspended and deactivated members aren't being onboarded.
+ */
+export type SetupStage = 'not_joined' | 'unpublished' | 'incomplete' | 'ready';
+export const SETUP_MIN_COMPLETE = 60;
+
+export function setupStage(m: {
+  status: string;
+  accountStatus: string;
+  publishedAt: Date | null;
+  completeness: number;
+}): SetupStage | null {
+  if (m.status === 'suspended' || m.status === 'deactivated') return null;
+  if (m.accountStatus === 'invited') return 'not_joined';
+  if (!m.publishedAt) return 'unpublished';
+  return m.completeness < SETUP_MIN_COMPLETE ? 'incomplete' : 'ready';
+}
+
 export async function getMember(db: Db, chapterId: number, memberId: number) {
   const [row] = await db
     .select({
@@ -354,6 +373,27 @@ export async function sendMemberInvite(db: Db, actor: Actor | null, memberId: nu
     targetId: m.id,
   });
   return invite;
+}
+
+/**
+ * A fresh invite link for the LT to share themselves (WhatsApp, copy): no email is sent. It replaces any
+ * earlier link, because links are stored hashed and can't be shown again.
+ */
+export async function memberInviteLink(db: Db, actor: Actor | null, memberId: number) {
+  const me = await requirePermission(db, actor, 'member.create');
+  const m = await mustGet(db, me, memberId);
+  if (m.accountStatus !== 'invited') throw new MemberError('This member has already set up their account.');
+  if (m.status === 'suspended' || m.status === 'deactivated')
+    throw new MemberError('Reactivate the member before inviting them.');
+  const invite = await createInvite(db, { userId: m.userId, invitedBy: me.userId });
+  await audit(db, {
+    chapterId: me.chapterId,
+    actorUserId: me.userId,
+    action: 'member.invite_link',
+    targetType: 'member',
+    targetId: m.id,
+  });
+  return { url: invite.url, expiresAt: invite.expiresAt, name: m.name, mobile: m.mobile };
 }
 
 /** LT sends a reset link; LT never sees or sets passwords (FR-MEM-009). */

@@ -16,7 +16,7 @@ test('LT sets an expiry date, renews it, and sees the member in the 30-day list 
   await page.waitForURL(/\/lt\/members\/\d+\?created=1/);
   const id = Number(new URL(page.url()).pathname.split('/').pop());
 
-  await page.getByRole('link', { name: 'Membership', exact: true }).click();
+  await page.getByRole('main').getByRole('link', { name: 'Membership', exact: true }).click();
   await page.getByRole('button', { name: 'Set expiry date' }).click();
   const in10 = addDays(todayIn(), 10);
   await page.getByLabel('New expiry date').fill(in10);

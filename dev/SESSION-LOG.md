@@ -20,6 +20,26 @@ Append-only. Newest entry on top. One entry per session, using this format:
 
 ---
 
+## 2026-12-12 — Live fixes: old URLs, admin navigation, onboarding tools
+
+### Done
+- **Went live on lvbpluto.com** (`go-live.sh`). The owner was given the email-DNS fix for the team.
+- **Old site addresses kept:**
+  - `/chapter-members` (and categories), `/about-us`, `/contact-us` and `/leadership-team` are the real pages;
+  - `/members`, `/about`, `/contact` and `/leadership` forward with a 301;
+  - old `/member/<id>` pages forward to the member's page (12 matched by name) or the list; `/event/<id>` goes to `/events`.
+- **Admin navigation regrouped**, with a "More" screen on phones. Members got a Setup column and filters, and "Get invite link" (Copy / WhatsApp).
+- **Tests:**
+  - unit 315 passed;
+  - new smoke spec `admin-nav.spec.ts`;
+  - full smoke run (2 workers): 218 passed, 13 failed. All 13 were on desktop. Most were tests clicking a link name that now also appears in the sidebar; those tests were scoped to `main`. The rest were timeouts under load.
+  - rerun of the 11 affected files (1 worker): 68/68 passed.
+
+### Next
+- Owner tests the live admin. Email records are fixed by the owner's team; outgoing email is set in Settings.
+
+---
+
 ## 2026-12-11 — Phase 8 (early): deployed to the VPS
 
 ### Done

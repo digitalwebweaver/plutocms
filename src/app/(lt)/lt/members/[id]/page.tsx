@@ -38,6 +38,7 @@ const ACTION_LABEL: Record<string, string> = {
   'member.created': 'Member added',
   'member.updated': 'Details updated',
   'member.invite_sent': 'Invite sent',
+  'member.invite_link': 'Invite link created',
   'member.password_reset_sent': 'Password reset link sent',
   'member.status.active': 'Reactivated',
   'member.status.on_hold': 'Put on hold',

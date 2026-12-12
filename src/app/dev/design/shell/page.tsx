@@ -28,7 +28,10 @@ const tabs: AppTab[] = [
 export default function ShellPreview() {
   if (process.env.NODE_ENV === 'production') notFound();
   return (
-    <AppShell tabs={tabs} user={{ name: 'Ankit Parikh', role: 'Member · Bytenap Networks' }}>
+    <AppShell
+      nav={{ tabs, groups: [{ items: tabs }] }}
+      user={{ name: 'Ankit Parikh', role: 'Member · Bytenap Networks' }}
+    >
       <AppBar
         title="Home"
         actions={

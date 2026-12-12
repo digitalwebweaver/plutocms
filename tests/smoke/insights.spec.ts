@@ -36,7 +36,10 @@ test('LT sees chapter analytics; members get 403 @smoke', async ({ browser }) =>
   const lt = await (await browser.newContext()).newPage();
   await logIn(lt, 'president@test.local', FIXTURE_PASSWORD);
   await lt.goto('/lt');
-  await lt.getByRole('link', { name: /Analytics/ }).click();
+  await lt
+    .getByRole('main')
+    .getByRole('link', { name: /Analytics/ })
+    .click();
   await expect(lt.getByRole('heading', { level: 1, name: 'Chapter analytics' })).toBeVisible();
   await expect(lt.getByRole('list', { name: 'Pages that need work' })).toContainText('Bytenap Networks');
 

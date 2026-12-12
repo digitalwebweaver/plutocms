@@ -54,6 +54,7 @@ const LABELS: Record<string, string> = {
   'member.created': 'Added member',
   'member.imported': 'Imported members',
   'member.invite_sent': 'Sent invite',
+  'member.invite_link': 'Created invite link',
   'member.password_reset_sent': 'Sent password reset',
   'member.updated': 'Updated member details',
   'membership.renewed': 'Renewed membership',

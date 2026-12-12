@@ -22,7 +22,10 @@ test('visit request reaches the LT inbox and email @smoke', async ({ browser, pa
   const lt = await (await browser.newContext()).newPage();
   await logIn(lt, 'president@test.local', FIXTURE_PASSWORD);
   await lt.goto('/lt');
-  await lt.getByRole('link', { name: /Visitors/ }).click();
+  await lt
+    .getByRole('main')
+    .getByRole('link', { name: /Visitors/ })
+    .click();
   await lt
     .getByRole('list', { name: 'Visitor requests' })
     .getByRole('link', { name: new RegExp(name) })

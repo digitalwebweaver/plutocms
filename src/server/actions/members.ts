@@ -13,6 +13,7 @@ import { CategoryError, createCategory, mergeCategories, renameCategory } from '
 import {
   createMember,
   MemberError,
+  memberInviteLink,
   sendMemberInvite,
   sendMemberPasswordReset,
   setMemberStatus,
@@ -121,6 +122,18 @@ export async function sendInviteAction(memberId: number): Promise<ActionState> {
   }
   refresh(memberId);
   return { ok: true, message: 'Invite sent.' };
+}
+
+export type InviteLink = { url: string; expiresAt: string; name: string; mobile: string | null };
+
+/** A fresh invite link to share by WhatsApp or copy (no email). Replaces any earlier link. */
+export async function inviteLinkAction(memberId: number): Promise<ActionState & { link?: InviteLink }> {
+  try {
+    const r = await memberInviteLink(getDb(), await getCurrentActor(), memberId);
+    return { ok: true, link: { ...r, expiresAt: r.expiresAt.toISOString() } };
+  } catch (e) {
+    return toState(e);
+  }
 }
 
 export async function sendResetAction(memberId: number): Promise<ActionState> {
