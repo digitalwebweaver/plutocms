@@ -28,12 +28,8 @@
     "**/*.tsx",
     ".next-lhci/types/**/*.ts",
     ".next-smoke/types/**/*.ts",
-    ".next-uat/types/**/*.ts",
-    ".next-uat2/types/**/*.ts",
-    ".next-uat3/types/**/*.ts",
     ".next/types/**/*.ts",
-    "next-env.d.ts",
-    ".next-uat4/types/**/*.ts"
+    "next-env.d.ts"
   ],
   "exclude": ["node_modules", "html", "test-results", "playwright-report", ".data", ".tools"]
 }

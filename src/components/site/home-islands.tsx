@@ -98,13 +98,13 @@ export function HeroSlider({ slides }: { slides: Slide[] }) {
           </div>
         )}
         <div className="hero__ctas">
-          <Link href="/members" className="btn btn--light">
+          <Link href="/chapter-members" className="btn btn--light">
             Meet the members{' '}
             <span className="btn__ic">
               <Icon name="arrow" />
             </span>
           </Link>
-          <Link href={'/contact#visit-form' as Route} className="btn btn--glass">
+          <Link href={'/contact-us#visit-form' as Route} className="btn btn--glass">
             Plan a visit
           </Link>
         </div>

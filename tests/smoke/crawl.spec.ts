@@ -14,9 +14,9 @@ test('robots.txt closes private areas and points to the sitemap @smoke', async (
 
 test('sitemap lists public pages and published members only, with lastmod @smoke', async ({ request }) => {
   const xml = await (await request.get('/sitemap.xml')).text();
-  expect(xml).toContain('<loc>http://localhost:3100/members</loc>');
+  expect(xml).toContain('<loc>http://localhost:3100/chapter-members</loc>');
   expect(xml).toMatch(/<loc>http:\/\/localhost:3100\/bytenap-networks<\/loc>\s*<lastmod>[^<]+<\/lastmod>/);
-  expect(xml).toContain('/members/technology</loc>');
+  expect(xml).toContain('/chapter-members/technology</loc>');
   // The suspended fixture member (jk-enterprise) and draft pages never appear.
   expect(xml).not.toContain('jk-enterprise');
   expect(xml).not.toMatch(/\/(app|lt|admin)\b/);

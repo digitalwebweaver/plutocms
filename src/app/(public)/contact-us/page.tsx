@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: { absolute: 'Contact · LVB Pluto, Vadodara' },
   description:
     'Plan a visit to an LVB Pluto chapter meeting in Vadodara, or get in touch with the chapter team.',
-  alternates: { canonical: '/contact' },
+  alternates: { canonical: '/contact-us' },
 };
 
 /** html/contact.html; the form is the visit request (FR-CHAP-006). */

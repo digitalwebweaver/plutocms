@@ -43,8 +43,8 @@ describe('sitemap', () => {
     expect(urls).toEqual(
       expect.arrayContaining([
         `${O}/`,
-        `${O}/members`,
-        `${O}/members/technology`,
+        `${O}/chapter-members`,
+        `${O}/chapter-members/technology`,
         `${O}/biz-1`,
         `${O}/biz-2`,
       ]),
@@ -53,7 +53,7 @@ describe('sitemap', () => {
       '2026-12-01T10:00:00.000Z',
     );
     expect(e.find((x) => x.url === `${O}/biz-2`)?.images).toEqual([`${O}/media/a.webp`]);
-    expect(e.find((x) => x.url === `${O}/members`)?.lastModified?.toISOString()).toBe(
+    expect(e.find((x) => x.url === `${O}/chapter-members`)?.lastModified?.toISOString()).toBe(
       '2026-12-05T10:00:00.000Z',
     );
   });

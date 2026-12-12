@@ -10,14 +10,14 @@ const IMG = 'https://lvbpluto.com/assets/frontassets/images';
 /** Site navigation (app.js NAV). */
 export const NAV: { key: string; label: string; href: string; icon: IconName }[] = [
   { key: 'home', label: 'Home', href: '/', icon: 'home' },
-  { key: 'about', label: 'About', href: '/about', icon: 'info' },
+  { key: 'about', label: 'About', href: '/about-us', icon: 'info' },
   { key: 'leadership', label: 'Leadership', href: '/leadership', icon: 'award' },
-  { key: 'members', label: 'Members', href: '/members', icon: 'users' },
+  { key: 'members', label: 'Members', href: '/chapter-members', icon: 'users' },
   { key: 'events', label: 'Events', href: '/events', icon: 'calendar' },
   { key: 'gallery', label: 'Gallery', href: '/gallery', icon: 'image' },
-  { key: 'contact', label: 'Contact', href: '/contact', icon: 'mail' },
+  { key: 'contact', label: 'Contact', href: '/contact-us', icon: 'mail' },
 ];
-export const VISIT_HREF = '/contact#visit-form';
+export const VISIT_HREF = '/contact-us#visit-form';
 
 export const JOURNEY = [
   {

@@ -22,7 +22,11 @@ export default async function ShortLink({ params }: Props) {
       <MemberPage
         data={data}
         track
-        crumbs={[{ label: 'Home', href: '/' }, { label: 'Members', href: '/members' }, { label: data.name }]}
+        crumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Members', href: '/chapter-members' },
+          { label: data.name },
+        ]}
       />
     </main>
   );

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: { absolute: 'About · LVB Pluto, Vadodara' },
   description:
     'LVB (Local Vocal Business) is one of India’s fastest-growing business networking communities. LVB Pluto is its chapter in Vadodara.',
-  alternates: { canonical: '/about' },
+  alternates: { canonical: '/about-us' },
 };
 
 /** html/about.html: story, mission / vision / values, benefits, membership plans. */

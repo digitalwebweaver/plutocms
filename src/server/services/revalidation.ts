@@ -79,6 +79,6 @@ export async function runRevalidate(db: Db, job: RevalidateJob, fetchImpl: typeo
   }
   if (job.allMembersOfChapter)
     urls.push(...(await publicRoster(db, job.allMembersOfChapter)).map((m) => `${origin}${m.href}`));
-  if (urls.length || job.tags.includes('directory')) urls.push(`${origin}/members`, `${origin}/`);
+  if (urls.length || job.tags.includes('directory')) urls.push(`${origin}/chapter-members`, `${origin}/`);
   return submitIndexNow(urls, fetchImpl);
 }

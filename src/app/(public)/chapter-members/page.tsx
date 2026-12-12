@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: { absolute: 'Members · LVB Pluto, Vadodara' },
   description:
     'Every business in the LVB Pluto chapter, Vadodara: who they are, what they do and how to reach them.',
-  alternates: { canonical: '/members' },
+  alternates: { canonical: '/chapter-members' },
 };
 
 /** FR-CHAP-003: the member directory (published, visible members only). */
@@ -24,11 +24,11 @@ export default async function MembersPage() {
     <>
       <JsonLd
         data={listJsonLd({
-          url: `${origin}/members`,
+          url: `${origin}/chapter-members`,
           name: 'LVB Pluto member directory',
           crumbs: [
             { name: 'Home', url: `${origin}/` },
-            { name: 'Members', url: `${origin}/members` },
+            { name: 'Members', url: `${origin}/chapter-members` },
           ],
           members: members.map((m) => ({
             name: m.name,

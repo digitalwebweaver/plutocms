@@ -5,7 +5,7 @@ test('directory lists public members only; category pages and member links work 
   page,
   request,
 }) => {
-  await page.goto('/members');
+  await page.goto('/chapter-members');
   const cards = page.getByRole('list', { name: 'Members' });
   await expect(cards).toContainText('Bytenap Networks');
   await expect(cards).toContainText('Luxor Hospital');
@@ -19,23 +19,34 @@ test('directory lists public members only; category pages and member links work 
     .getByRole('navigation', { name: 'Categories' })
     .getByRole('link', { name: /Technology/ })
     .click();
-  await expect(page).toHaveURL(/\/members\/technology$/);
+  await expect(page).toHaveURL(/\/chapter-members\/technology$/);
   await expect(page.getByRole('heading', { level: 1, name: 'Technology' })).toBeVisible();
 
-  const city = await request.get('/members/technology-vadodara');
+  const city = await request.get('/chapter-members/technology-vadodara');
   expect(city.status()).toBe(200);
   expect(await city.text()).toContain('Bytenap Networks');
-  expect((await request.get('/members/trade-supply')).status()).toBe(404); // only a suspended member
+  expect((await request.get('/chapter-members/trade-supply')).status()).toBe(404); // only a suspended member
   const old = await request.get('/directory', { maxRedirects: 0 });
   expect(old.status()).toBe(301);
-  expect(old.headers().location).toMatch(/\/members$/);
+  expect(old.headers().location).toMatch(/\/chapter-members$/);
+  // Earlier addresses forward to the old site's indexed ones (owner, 2026-12-12).
+  for (const [from, to] of <[string, string][]>[
+    ['/members', '/chapter-members'],
+    ['/members/technology', '/chapter-members/technology'],
+    ['/about', '/about-us'],
+    ['/contact', '/contact-us'],
+  ]) {
+    const res = await request.get(from, { maxRedirects: 0 });
+    expect(res.status(), from).toBe(301);
+    expect(new URL(res.headers().location ?? '', 'http://x').pathname).toBe(to);
+  }
 
   await page.goto('/bytenap-networks');
   const crumbs = page.getByRole('navigation', { name: 'Breadcrumb' });
   // Phones show "Members / Name" only; the category link stays in the markup.
   await expect(crumbs.getByRole('link', { name: 'Technology', includeHidden: true })).toHaveAttribute(
     'href',
-    '/members/technology',
+    '/chapter-members/technology',
   );
   const others = page.getByRole('region', { name: /^(More in|Other members)/ });
   await expect(others.getByRole('link', { name: /Luxor Hospital/ })).toBeVisible();

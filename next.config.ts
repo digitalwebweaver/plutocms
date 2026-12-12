@@ -18,8 +18,15 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 86_400,
   },
   devIndicators: false,
-  // FR-CHAP-003: the old directory address; 301 (not Next's default 308) as the spec asks.
-  redirects: async () => [{ source: '/directory', destination: '/members', statusCode: 301 }],
+  // Public pages keep the old site's indexed addresses (owner, 2026-12-12); earlier ones forward with a 301
+  // (not Next's default 308), as FR-CHAP-003 asks.
+  redirects: async () => [
+    { source: '/directory', destination: '/chapter-members', statusCode: 301 },
+    { source: '/members', destination: '/chapter-members', statusCode: 301 },
+    { source: '/members/:listing', destination: '/chapter-members/:listing', statusCode: 301 },
+    { source: '/about', destination: '/about-us', statusCode: 301 },
+    { source: '/contact', destination: '/contact-us', statusCode: 301 },
+  ],
   // forbidden() → app/forbidden.tsx with HTTP 403 (FR-AUTH-008)
   experimental: {
     authInterrupts: true,

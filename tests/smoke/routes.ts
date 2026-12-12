@@ -1,9 +1,9 @@
 /** Routes the smoke test visits against the production build. Extend per sub-phase (plan/08-testing.md). */
 export const smokeRoutes: { path: string; status: number; finalPath?: string }[] = [
   { path: '/', status: 200 },
-  { path: '/members', status: 200 },
-  { path: '/members/technology-vadodara', status: 200 },
-  { path: '/members/no-such-category', status: 404 },
+  { path: '/chapter-members', status: 200 },
+  { path: '/chapter-members/technology-vadodara', status: 200 },
+  { path: '/chapter-members/no-such-category', status: 404 },
   { path: '/visit', status: 200 },
   { path: '/join', status: 200 },
   { path: '/login', status: 200 },

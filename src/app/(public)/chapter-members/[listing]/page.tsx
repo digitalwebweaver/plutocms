@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: { absolute: clip(`${heading(l)} · LVB Pluto members`, 60) },
     description: `${l.members.length} ${l.category.toLowerCase()} business${l.members.length === 1 ? '' : 'es'}${l.city ? ` in ${l.city}` : ''} in the LVB Pluto business networking chapter, Vadodara.`,
-    alternates: { canonical: `/members/${l.slug}` },
+    alternates: { canonical: `/chapter-members/${l.slug}` },
   };
 }
 
@@ -41,18 +41,21 @@ export default async function ListingPage({ params }: Props) {
   const origin = publicOrigin();
   const crumbs = [
     { label: 'Home', href: '/' },
-    { label: 'Members', href: '/members' },
+    { label: 'Members', href: '/chapter-members' },
     ...(l.city
-      ? [{ label: l.category, href: `/members/${l.categorySlug}` }, { label: l.city }]
+      ? [{ label: l.category, href: `/chapter-members/${l.categorySlug}` }, { label: l.city }]
       : [{ label: l.category }]),
   ];
   return (
     <>
       <JsonLd
         data={listJsonLd({
-          url: `${origin}/members/${l.slug}`,
+          url: `${origin}/chapter-members/${l.slug}`,
           name: heading(l),
-          crumbs: crumbs.map((c) => ({ name: c.label, url: `${origin}${c.href ?? `/members/${l.slug}`}` })),
+          crumbs: crumbs.map((c) => ({
+            name: c.label,
+            url: `${origin}${c.href ?? `/chapter-members/${l.slug}`}`,
+          })),
           members: l.members.map((m) => ({
             name: m.name,
             businessName: m.businessName,

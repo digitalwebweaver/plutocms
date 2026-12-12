@@ -79,7 +79,7 @@ test('maintenance mode: public pages 503 + Retry-After; login still works @smoke
   try {
     // The server re-reads the switch every 5 s.
     await expect.poll(async () => (await page.request.get('/')).status(), { timeout: 15_000 }).toBe(503);
-    const res = await page.request.get('/members');
+    const res = await page.request.get('/chapter-members');
     expect(res.headers()['retry-after']).toBe('3600');
     expect(await res.text()).toContain('Back by 6 pm.');
     expect((await page.request.get('/login')).status()).toBe(200);

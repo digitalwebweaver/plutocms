@@ -57,9 +57,9 @@ export default async function SlugPage({ params }: Props) {
         prevNext={prevNext}
         crumbs={[
           { label: 'Home', href: '/' },
-          { label: 'Members', href: '/members' },
+          { label: 'Members', href: '/chapter-members' },
           ...(d.category && d.categorySlug
-            ? [{ label: d.category, href: `/members/${d.categorySlug}` }]
+            ? [{ label: d.category, href: `/chapter-members/${d.categorySlug}` }]
             : []),
           { label: d.name },
         ]}

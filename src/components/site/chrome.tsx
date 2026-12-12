@@ -20,7 +20,8 @@ import { ContactButtons, Ph, firstName } from './parts';
 function activeKey(path: string) {
   if (path === '/') return 'home';
   const seg = path.split('/')[1] ?? '';
-  if (NAV.some((n) => n.key === seg)) return seg;
+  const hit = NAV.find((n) => n.href === `/${seg}`);
+  if (hit) return hit.key;
   if (seg === 'visit' || seg === 'join') return 'contact';
   if (seg === 'privacy') return '';
   return 'members'; // a member page (template: page "member" → Members)
@@ -168,7 +169,7 @@ export function SiteChrome() {
         window.dispatchEvent(new CustomEvent('lvb:intro', { detail: meet }));
         setTimeout(() => document.getElementById('visit-form')?.scrollIntoView({ behavior: 'smooth' }), 80);
         toast(`Introduction to ${m.name} added to your request`);
-      } else router.push(`/contact?meet=${encodeURIComponent(meet)}#visit-form` as Route);
+      } else router.push(`/contact-us?meet=${encodeURIComponent(meet)}#visit-form` as Route);
     },
     [router],
   );
@@ -239,8 +240,8 @@ export function SiteChrome() {
   const inMore = ['leadership', 'gallery', 'contact'].includes(active);
   const tabs = [
     { key: 'home', label: 'Home', href: '/', icon: 'home' as IconName },
-    { key: 'about', label: 'About', href: '/about', icon: 'info' as IconName },
-    { key: 'members', label: 'Members', href: '/members', icon: 'users' as IconName, main: true },
+    { key: 'about', label: 'About', href: '/about-us', icon: 'info' as IconName },
+    { key: 'members', label: 'Members', href: '/chapter-members', icon: 'users' as IconName, main: true },
     { key: 'events', label: 'Events', href: '/events', icon: 'calendar' as IconName },
   ];
 

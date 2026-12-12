@@ -9,12 +9,12 @@ import { listings } from './directory';
 /** Public pages that aren't member pages. */
 const STATIC_PAGES = [
   '/',
-  '/about',
+  '/about-us',
   '/leadership',
-  '/members',
+  '/chapter-members',
   '/events',
   '/gallery',
-  '/contact',
+  '/contact-us',
   '/visit',
   '/join',
 ];
@@ -32,11 +32,11 @@ export function sitemapEntries(origin: string, roster: RosterMember[]): SitemapE
     ...STATIC_PAGES.map((p) => ({
       url: `${origin}${p === '/' ? '/' : p}`,
       // Home and the directory list members: they change when any member page does.
-      lastModified: p === '/' || p === '/members' ? newest : undefined,
+      lastModified: p === '/' || p === '/chapter-members' ? newest : undefined,
       priority: p === '/' ? 1 : 0.6,
     })),
     ...listings(roster).map((l) => ({
-      url: `${origin}/members/${l.slug}`,
+      url: `${origin}/chapter-members/${l.slug}`,
       lastModified: newest,
       priority: 0.5,
     })),
@@ -95,7 +95,7 @@ export function llmsText(
     '## Chapter',
     '',
     `- [Home](${origin}/): about the chapter, leadership and how to visit`,
-    `- [Member directory](${origin}/members): every member by business and category`,
+    `- [Member directory](${origin}/chapter-members): every member by business and category`,
     `- [Plan a visit](${origin}/visit): attend a meeting as a guest`,
     '',
     '## Members',

@@ -71,7 +71,7 @@ describe('revalidate job', () => {
     const body = calls[1]?.body as { host: string; key: string; keyLocation: string; urlList: string[] };
     expect(body.key).toBe('test-indexnow-key-123');
     expect(body.keyLocation).toBe(`${O}/indexnow-key.txt`);
-    expect(body.urlList).toEqual(expect.arrayContaining([`${O}/members`, `${O}/`]));
+    expect(body.urlList).toEqual(expect.arrayContaining([`${O}/chapter-members`, `${O}/`]));
     expect(body.urlList.some((u) => u.startsWith(`${O}/crawl-a-`))).toBe(true);
     expect(res.sent).toBeGreaterThan(0);
   });

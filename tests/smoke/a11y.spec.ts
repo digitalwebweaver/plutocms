@@ -31,7 +31,7 @@ test('public screens @smoke', async ({ page }) => {
   );
   await sweep(page, [
     '/',
-    '/members',
+    '/chapter-members',
     `/${m?.slug}`,
     '/visit',
     '/join',

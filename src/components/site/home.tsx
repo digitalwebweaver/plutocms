@@ -247,7 +247,7 @@ export function Members({ roster }: { roster: RosterMember[] }) {
           </SectionHead>
           <MembersExplorer roster={roster} />
           <div className="more-row">
-            <Link href="/members" className="btn btn--secondary">
+            <Link href="/chapter-members" className="btn btn--secondary">
               Open the full member directory{' '}
               <span className="btn__ic">
                 <Icon name="arrow" />

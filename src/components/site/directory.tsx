@@ -32,11 +32,11 @@ export function Directory({
   active?: string;
 }) {
   const opts = [
-    { slug: '', label: 'All', href: '/members', n: all.length, icon: 'grid' as const },
+    { slug: '', label: 'All', href: '/chapter-members', n: all.length, icon: 'grid' as const },
     ...categories.map((c) => ({
       slug: c.slug,
       label: c.category,
-      href: `/members/${c.slug}`,
+      href: `/chapter-members/${c.slug}`,
       n: c.members.length,
       icon: catIcon(c.category),
     })),

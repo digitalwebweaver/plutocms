@@ -73,7 +73,7 @@ export function memberLd(d: PageData): MemberLd {
     name: d.name,
     businessName: d.businessName,
     category: d.category,
-    categoryUrl: d.categorySlug ? `${origin}/members/${d.categorySlug}` : null,
+    categoryUrl: d.categorySlug ? `${origin}/chapter-members/${d.categorySlug}` : null,
     city: d.city,
     designation: d.designation,
     summary: d.seo.summary,

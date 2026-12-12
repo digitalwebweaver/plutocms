@@ -17,7 +17,7 @@ export function OtherMembers({ members, category }: { members: RosterMember[]; c
               {same >= 2 ? `More in ${category}` : 'Other members'}
             </h2>
           </div>
-          <Link className="link reveal" href="/members">
+          <Link className="link reveal" href="/chapter-members">
             Full directory <Icon name="arrow" />
           </Link>
         </div>

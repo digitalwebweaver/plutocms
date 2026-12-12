@@ -222,7 +222,7 @@ export function memberJsonLd(d: MemberLd): Graph {
       isPartOf: { '@id': `${d.origin}/#website` },
       breadcrumb: breadcrumbs([
         { name: 'Home', url: `${d.origin}/` },
-        { name: 'Members', url: `${d.origin}/members` },
+        { name: 'Members', url: `${d.origin}/chapter-members` },
         ...(d.category && d.categoryUrl ? [{ name: d.category, url: d.categoryUrl }] : []),
         { name: d.name, url: d.url },
       ]),

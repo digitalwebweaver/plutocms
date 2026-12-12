@@ -41,7 +41,7 @@ test('member page: title ≤ 60, description ≤ 160, JSON-LD without private fi
 test('home and directory pages carry Organization, Event and ItemList data @smoke', async ({ request }) => {
   const home = await ldNodes(await (await request.get('/')).text());
   expect(home.map((n) => n['@type'])).toEqual(expect.arrayContaining(['WebSite', 'Organization']));
-  const dir = await ldNodes(await (await request.get('/members')).text());
+  const dir = await ldNodes(await (await request.get('/chapter-members')).text());
   const list = dir.find((n) => n['@type'] === 'CollectionPage') as {
     mainEntity: { itemListElement: unknown[] };
   };
