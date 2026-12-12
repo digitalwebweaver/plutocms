@@ -223,7 +223,7 @@
 ## What's next
 
 **Deployed (2026-12-11, owner request, ahead of the 7B sign-off):** the production stack runs on the shared VPS 208.87.135.37 (`proprail-vps`) in `/opt/plutocms` at **https://lvbpluto.208-87-135-37.sslip.io**. It has its own containers: web, worker, MariaDB 10.11, Redis, SeaweedFS, ClamAV and a Mailpit catch-all. nginx proxies to 127.0.0.1:2093 with a certbot certificate. Other apps on the server were not touched. Details: `deploy/README.md`.
-- **Go live:** the owner sets the lvbpluto.com and www A records → 208.87.135.37, then runs `sudo bash /opt/plutocms/go-live.sh`.
+- **Live on https://lvbpluto.com since 2026-12-12:** A records point to 208.87.135.37; `go-live.sh` has run, so the certificate covers lvbpluto.com, www and the sslip address, and `BETTER_AUTH_URL=https://lvbpluto.com`. The domain's MX record was `lvbpluto.com` (mail now reaches the VPS). The owner was advised to add `mail.lvbpluto.com` → 51.195.160.112 and point MX at it, if mailboxes live on the old host.
 - **Super Admin:** admin@digitalwebweaver.com. The temporary password was given to the owner and removed from `.env`; 2FA is set at first login.
 - **Fixes found by the deploy:**
   - `getChapter()` reads headers before the DB, so the image builds without a database.
