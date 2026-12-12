@@ -156,6 +156,8 @@ const imageMeta = z.object({
   decorative: z.boolean().default(false),
   crop: cropInput,
   memberId: z.number().int().positive().optional(),
+  /** Chapter page photos (home, events, leaders): public at once, owned by no member. */
+  chapter: z.boolean().default(false),
 });
 
 /**
@@ -165,7 +167,9 @@ const imageMeta = z.object({
 export async function uploadImage(db: Db, actor: Actor | null, bytes: Uint8Array, raw: unknown) {
   const input = imageMeta.parse(raw);
   if (!input.decorative && !input.alt) throw new MediaError('Describe the image, or mark it as decorative.');
-  const { me, memberId } = await ownerFor(db, actor, input.memberId);
+  const { me, memberId } = input.chapter
+    ? { me: await requirePermission(db, actor, 'chapter_home.edit'), memberId: null }
+    : await ownerFor(db, actor, input.memberId);
   const variants = await processImage(bytes, input.kind, input.crop);
   const key = `m/${randomUUID()}`;
   for (const v of variants) await putObject(`${key}/${v.name}.webp`, v.bytes, 'image/webp');
@@ -180,6 +184,8 @@ export async function uploadImage(db: Db, actor: Actor | null, bytes: Uint8Array
     bytes: largest.bytes.length,
     mime: 'image/webp',
     altText: input.decorative ? '' : (input.alt ?? ''),
+    // Chapter photos show as soon as the block is saved; member photos wait for their page's publish.
+    ...(input.chapter && { visibility: 'public' as const }),
   });
   await audit(db, {
     chapterId: me.chapterId,
@@ -187,7 +193,7 @@ export async function uploadImage(db: Db, actor: Actor | null, bytes: Uint8Array
     action: 'media.uploaded',
     targetType: 'media',
     targetId: res.insertId,
-    after: { kind: input.kind, memberId, variants: variants.map((v) => v.name) },
+    after: { kind: input.kind, memberId, chapter: input.chapter, variants: variants.map((v) => v.name) },
   });
   return { id: res.insertId, key, ...mediaUrls({ r2Key: key, kind: input.kind, width: largest.width }) };
 }

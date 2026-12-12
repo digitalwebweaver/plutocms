@@ -7,6 +7,7 @@ import { Icon } from '@/components/ui/icon';
 import { toast } from '@/components/ui/toast';
 import { saveHomeBlockAction } from '@/server/actions/chapter-home';
 import type { BlockDef, Field } from '@/server/services/chapter-home';
+import { PhotoField } from './photo-field';
 
 type Row = Record<string, unknown>;
 const blank = (fields: Field[]): Row =>
@@ -95,9 +96,11 @@ export function BlockEditor({ def, initial }: { def: BlockDef; initial: Row }) {
           label={f.label}
           hint={f.hint}
           error={err}
-          optional={f.optional || f.type === 'url'}
+          optional={f.optional || f.type === 'url' || f.type === 'image'}
         >
-          {f.type === 'textarea' ? (
+          {f.type === 'image' ? (
+            <PhotoField id={fid} value={v} invalid={!!err} onChange={(x) => set({ ...row, [f.key]: x })} />
+          ) : f.type === 'textarea' ? (
             <Textarea {...props} className="min-h-24" />
           ) : (
             <Input {...props} type={f.type === 'url' ? 'url' : 'text'} />

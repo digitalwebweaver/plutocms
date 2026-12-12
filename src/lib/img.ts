@@ -17,9 +17,26 @@ export const IMG_WIDTHS = {
   face: [128, 256, 384],
 };
 
+/** A photo uploaded to our own storage (chapter page uploads): `/media/m/<uuid>/<largest width>.webp`. */
+const OWN = /^(\/media\/m\/[0-9a-f-]{36})\/(\d{2,4})\.webp$/;
+/** Widths written for uploaded chapter photos (KIND_SPEC.gallery in services/media.ts). */
+const OWN_WIDTHS = [320, 640, 1280, 1920];
+
 export function optimized(url: string | undefined | null, widths: number[], quality = 70) {
   if (!url || url.startsWith('data:') || url.endsWith('.svg'))
     return { src: url ?? undefined, srcSet: undefined };
+  const own = OWN.exec(url);
+  if (own) {
+    // Already resized and in WebP when uploaded: offer the stored sizes, no second conversion.
+    const max = Number(own[2]);
+    const have = OWN_WIDTHS.filter((w) => w <= max);
+    if (!have.includes(max)) have.push(max);
+    const near = have.find((w) => w >= (widths[Math.min(1, widths.length - 1)] ?? 640)) ?? max;
+    return {
+      src: `${own[1]}/${near}.webp`,
+      srcSet: have.map((w) => `${own[1]}/${w}.webp ${w}w`).join(', '),
+    };
+  }
   const at = (w: number) => `/_next/image?url=${encodeURIComponent(url)}&w=${w}&q=${quality}`;
   return {
     src: at(widths[Math.min(1, widths.length - 1)] ?? widths[0] ?? 640),

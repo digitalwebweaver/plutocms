@@ -231,6 +231,10 @@
   - **Phone tabs:** the Super Admin has 5 (Dashboard, Members, Approvals, Settings, More → `/lt/more`); LT phones keep 6 tabs.
   - **Members "Setup" column and filters:** Not joined yet, Page not live, Page under 60%, Ready (`setupStage()`).
   - **"Get invite link":** creates a fresh link without sending email, with Copy and WhatsApp buttons (`memberInviteLink()`, audited as `member.invite_link`).
+- **Chapter page photo uploads (owner request, 2026-12-12):**
+  - Photo fields in `/lt/chapter` are a new `image` field type with an **Upload photo** button (`photo-field.tsx`). It uses `POST /api/media` with `chapter: true`: needs `chapter_home.edit`, owned by no member, public at once.
+  - `optimized()` serves the stored WebP sizes for `/media/m/…` photos.
+  - The 7 old-site photos still linked from content (`/assets/frontassets/…`) broke when DNS moved. They were copied to `/var/www/plutocms-assets` on the VPS and are served by our nginx site file at the same addresses. Replace them by uploading in the editor; the nginx location can then go.
 - **Fixes found by the deploy:**
   - `getChapter()` reads headers before the DB, so the image builds without a database.
   - mysql2 `jsonStrings: true`: MariaDB 10.5+ and MySQL 8 flag JSON columns and the driver parsed them twice.

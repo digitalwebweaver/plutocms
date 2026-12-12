@@ -33,7 +33,7 @@ export type Field =
   | {
       key: string;
       label: string;
-      type: 'text' | 'textarea' | 'url';
+      type: 'text' | 'textarea' | 'url' | 'image';
       max: number;
       hint?: string;
       optional?: boolean;
@@ -53,6 +53,16 @@ const T = (key: string, label: string, max = 160, extra: Partial<Field> = {}) =>
 const A = (key: string, label: string, max = 1000, extra: Partial<Field> = {}) =>
   ({ key, label, type: 'textarea', max, ...extra }) as Field;
 const U = (key: string, label: string) => ({ key, label, type: 'url', max: 500, optional: true }) as Field;
+/** A photo: uploaded here (stored on our server) or an https link. */
+const P = (key: string) =>
+  ({
+    key,
+    label: 'Photo',
+    type: 'image',
+    max: 500,
+    optional: true,
+    hint: 'Upload a photo, or paste a link',
+  }) as Field;
 const L = (key: string, label: string, item: string, max: number, fields: Field[]) =>
   ({ key, label, type: 'list', item, max, fields }) as Field;
 
@@ -68,7 +78,7 @@ export const BLOCKS: BlockDef[] = [
         T('kicker', 'Small line above', 60),
         T('title', 'Headline', 120),
         A('text', 'Text', 300),
-        U('image', 'Photo link (https://…)'),
+        P('image'),
       ]),
     ],
     defaults: {
@@ -239,11 +249,7 @@ export const BLOCKS: BlockDef[] = [
     title: 'Directors',
     description: 'LVB Vadodara directors (Q10: shown on the site, no accounts).',
     fields: [
-      L('people', 'Directors', 'Director', 6, [
-        T('name', 'Name', 80),
-        T('role', 'Role', 80),
-        U('photo', 'Photo link (https://…)'),
-      ]),
+      L('people', 'Directors', 'Director', 6, [T('name', 'Name', 80), T('role', 'Role', 80), P('photo')]),
     ],
     defaults: {
       people: [
@@ -307,7 +313,7 @@ export const BLOCKS: BlockDef[] = [
         T('title', 'Title', 100),
         T('place', 'Place', 120),
         A('text', 'Description', 300),
-        U('image', 'Photo link (https://…)'),
+        P('image'),
         U('link', 'More info link'),
       ]),
     ],
@@ -376,7 +382,12 @@ const fieldSchema = (f: Field): z.ZodType => {
       (v) => !v || /^https:\/\/[^\s]+$/.test(v),
       'Use a full https:// link',
     ) as unknown as z.ZodString;
-  return f.optional || f.type === 'url' ? s.optional().default('') : s;
+  if (f.type === 'image')
+    s = s.refine(
+      (v) => !v || /^https:\/\/[^\s]+$/.test(v) || /^\/media\/m\/[0-9a-f-]{36}\/\d{2,4}\.webp$/.test(v),
+      'Upload a photo, or use a full https:// link',
+    ) as unknown as z.ZodString;
+  return f.optional || f.type === 'url' || f.type === 'image' ? s.optional().default('') : s;
 };
 export const blockSchema = (def: BlockDef) =>
   z.object(Object.fromEntries(def.fields.map((f) => [f.key, fieldSchema(f)])));
