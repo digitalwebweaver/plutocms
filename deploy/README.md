@@ -45,6 +45,7 @@ cd /opt/plutocms && docker compose pull web worker && docker compose run --rm we
 ## Useful
 
 - **Logs:** `docker compose logs -f web worker`
-- **Catch-all inbox**, until real email is set in Settings → Email delivery: run `ssh -L 8026:127.0.0.1:8026 proprail-vps`, then open http://localhost:8026
+- **Email** goes out through Gmail SMTP (`SMTP_URL` in `.env`, App password); the sender address is in Settings → Notifications. Updates keep it: `.env` stays on the server.
+- **Catch-all inbox** (only used if `SMTP_URL` points at Mailpit): run `ssh -L 8026:127.0.0.1:8026 proprail-vps`, then open http://localhost:8026
 - **Backup now:** `docker compose exec worker pnpm backup:run`. Restore steps: [docs/runbooks/restore.md](../docs/runbooks/restore.md)
 - **Off-server copy:** keep `BACKUP_ENCRYPTION_KEY` safe outside the server. Without it, no backup can be restored.
