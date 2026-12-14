@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import sharp from 'sharp';
 import { FIXTURE_PASSWORD } from '../fixtures/users';
 import { logIn, sqlRows } from './helpers';
 
@@ -32,6 +33,35 @@ test('member adds a product or service @smoke', async ({ page }, info) => {
   await expect(list).toContainText('₹1,500 per hour');
   const noScroll = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
   expect(noScroll).toBe(true);
+});
+
+test('member adds a product with a photo: the form stays open after the photo is saved @smoke', async ({
+  page,
+}, info) => {
+  await logIn(page, memberFor(info.project.name), FIXTURE_PASSWORD);
+  await page.goto('/app/page/services');
+  const title = `Photo product ${Date.now().toString(36)}`;
+  await page.getByRole('button', { name: 'Add product or service' }).click();
+  const sheet = page.getByRole('dialog', { name: 'Add a product or service' });
+  await sheet.getByLabel('Name').fill(title);
+  await sheet.getByRole('button', { name: 'Add a photo' }).click();
+  const jpeg = await sharp({ create: { width: 1200, height: 900, channels: 3, background: '#0b4a6b' } })
+    .jpeg()
+    .toBuffer();
+  await page
+    .getByRole('dialog', { name: 'Service photo' })
+    .getByLabel('Choose from gallery')
+    .setInputFiles({ name: 'p.jpg', mimeType: 'image/jpeg', buffer: jpeg });
+  await page.getByRole('button', { name: 'Next' }).click();
+  const describe = page.getByRole('dialog', { name: 'Describe the photo' });
+  await describe.getByLabel('Description (alt text)').fill('Our product');
+  await describe.getByRole('button', { name: 'Save photo' }).click();
+
+  // Closing the photo dialog used to close this form too, losing what was typed.
+  await expect(sheet.getByRole('button', { name: 'Change photo' })).toBeVisible({ timeout: 20_000 });
+  await expect(sheet.getByLabel('Name')).toHaveValue(title);
+  await sheet.getByRole('button', { name: 'Add to my page' }).click();
+  await expect(page.getByRole('list', { name: 'Products and services' })).toContainText(title);
 });
 
 test('About text: a pasted <script> is not stored @smoke', async ({ page }, info) => {

@@ -68,7 +68,7 @@ export function Dialog({ open, onClose, title, description, children, footer }: 
       ref={ref}
       aria-labelledby={titleId}
       aria-describedby={description ? descId : undefined}
-      onClose={onClose}
+      onClose={(e) => e.target === e.currentTarget && onClose()} // a nested dialog closing must not close this one
       onClick={(e) => e.target === e.currentTarget && onClose()}
       className={cn(base, 'inset-0 m-auto w-[min(440px,calc(100vw-32px))] gap-4 rounded-sheet p-6 shadow-md')}
     >
@@ -90,7 +90,7 @@ export function BottomSheet({ open, onClose, title, description, children, foote
       ref={ref}
       aria-labelledby={titleId}
       aria-describedby={description ? descId : undefined}
-      onClose={onClose}
+      onClose={(e) => e.target === e.currentTarget && onClose()} // a nested dialog closing must not close this one
       onClick={(e) => e.target === e.currentTarget && onClose()}
       className={cn(
         base,
