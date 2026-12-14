@@ -20,6 +20,14 @@ Append-only. Newest entry on top. One entry per session, using this format:
 
 ---
 
+## 2026-12-14 — Phase 8C: email-code login (D100), new member
+
+### Done
+- Added member Kalpesh Desai (Seven Corporation Property Broker, new category Property Broker) on live, with photo, published like the roster members (one-off script in the worker container, removed after).
+- Built: login with an emailed code (Better Auth emailOTP plugin + `requestLoginCodeAction` / `verifyLoginCodeAction`); login page switch; 2FA accounts excluded; invited accounts activated by a code; plugin HTTP routes blocked.
+- Files touched: src/server/auth/index.ts, src/server/auth/login-guard.ts, src/server/actions/auth.ts, src/app/api/auth/[...all]/route.ts, src/app/(auth)/login/{login-panel,code-form}.tsx, src/emails/template-defaults.ts, audit labels, requirements 01 and 10.
+- Tests: unit 315 passed; integration auth-flows 8 passed; smoke auth-flows + auth + two-factor + security 50 passed (desktop and mobile).
+
 ## 2026-12-12 — Live fixes: old URLs, admin navigation, onboarding tools
 
 ### Done

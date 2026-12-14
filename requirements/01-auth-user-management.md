@@ -17,7 +17,7 @@ Secure login for Super Admin, LT and members, a strong account lifecycle, and ro
 | ID | Requirement |
 |---|---|
 | FR-AUTH-001 | Users log in with email (or mobile number) + password. Passwords are hashed with Argon2id (or bcrypt cost ≥ 12). |
-| FR-AUTH-002 | ~~Passwordless login via email OTP or magic link.~~ **Removed by owner decision 2026-12-09 (D81):** login is email (or mobile) + password only; forgotten passwords use the reset link (FR-AUTH-006). |
+| FR-AUTH-002 | Login with a 6-digit code emailed to the account (10 minutes, single use, 5 tries), as an alternative to the password. **Restored by owner decision 2026-12-14 (D100)**, replacing D81. Not for accounts with 2FA (they use password + second factor). A code also activates an invited account. Magic links stay out. |
 | FR-AUTH-003 | Accounts are created only by invitation (LT or Super Admin) unless "member self-registration" is turned on in settings (FR-SET-007, default off). |
 | FR-AUTH-004 | Invite link: single use, expires after 7 days, can be resent by LT; accepting sets the password and activates the account. |
 | FR-AUTH-005 | Password rules: minimum 10 characters, checked against a common-password list; rules configurable by Super Admin (FR-SET-010). |

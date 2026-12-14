@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { FIXTURE_PASSWORD } from '../fixtures/users';
-import { inviteMember, linkIn, sql, uniqueEmail, waitForMail } from './helpers';
+import { codeIn, inviteMember, linkIn, sql, sqlRows, uniqueEmail, waitForMail } from './helpers';
 
-/** 1B smoke: invite → set password → /app; used/expired links; forgot → reset; password-only login page. */
+/** 1B smoke: invite → set password → /app; used/expired links; forgot → reset; email-code login. */
 
 const NEW_PASSWORD = 'mango river cycle tea';
 
@@ -91,12 +91,40 @@ test('forgot password answers the same for unknown emails @smoke', async ({ page
   await expect(page.getByText('a reset link is on its way', { exact: false })).toBeVisible();
 });
 
-test('login page offers password login only (D81) @smoke', async ({ page }) => {
+test('email code: invited member logs in with a code, becomes active (D100) @smoke', async ({
+  page,
+  baseURL,
+}) => {
+  test.slow(); // starts the `pnpm user:invite` CLI in a separate process
+  const email = uniqueEmail('code');
+  inviteMember(email, 'Code Tester', 'Code Co', baseURL ?? '');
   await page.goto('/login');
-  await expect(page.getByLabel('Password', { exact: true })).toBeVisible();
-  await expect(page.getByRole('radio', { name: 'Email code' })).toHaveCount(0);
-  await expect(page.getByRole('link', { name: /Forgot/ })).toBeVisible();
+  await page.getByRole('radio', { name: 'Email me a code' }).click();
+  await page.getByLabel('Email or mobile number').fill(email);
+  const since = new Date();
+  await page.getByRole('button', { name: 'Email me a code' }).click();
+  await expect(page.getByText('we’ve emailed it a 6-digit code', { exact: false })).toBeVisible();
+  const code = codeIn((await waitForMail(email, since, 'login code')).Text);
+
+  // A wrong code is refused; the right one logs in (privacy notice first: no invite form was used).
+  await page.getByLabel('Code from your email').fill(code === '000000' ? '111111' : '000000');
+  await page.getByRole('button', { name: 'Log in' }).click();
+  await expect(page.getByText('That code is wrong or has expired', { exact: false })).toBeVisible();
+  await page.getByLabel('Code from your email').fill(code);
+  await page.getByRole('button', { name: 'Log in' }).click();
+  await expect(page).not.toHaveURL(/\/login/);
+  const [user] = await sqlRows<{ status: string }>('SELECT status FROM users WHERE email = ?', [email]);
+  expect(user?.status).toBe('active');
+
+  // The plugin's own HTTP endpoints are closed: codes only go through the login page's actions.
   expect(
-    (await page.request.post('/api/auth/sign-in/magic-link', { data: { email: 'a@b.c' } })).status(),
+    (
+      await page.request.post('/api/auth/email-otp/send-verification-otp', {
+        data: { email, type: 'sign-in' },
+      })
+    ).status(),
+  ).toBe(404);
+  expect(
+    (await page.request.post('/api/auth/sign-in/email-otp', { data: { email, otp: code } })).status(),
   ).toBe(404);
 });

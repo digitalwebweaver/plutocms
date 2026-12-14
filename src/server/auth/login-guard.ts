@@ -17,6 +17,9 @@ export const LIMITS = {
   loginPerIp: { limit: 100, windowSeconds: 15 * 60 },
   resetPerEmail: { limit: 3, windowSeconds: 15 * 60 },
   resetPerIp: { limit: 10, windowSeconds: 15 * 60 },
+  /** Login codes by email (D100): a few per account, more per IP (shared Wi-Fi at the venue). */
+  codePerIdentifier: { limit: 3, windowSeconds: 15 * 60 },
+  codePerIp: { limit: 20, windowSeconds: 15 * 60 },
 } as const;
 
 export const tooManyMessage = (seconds: number) =>

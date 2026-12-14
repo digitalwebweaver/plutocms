@@ -130,22 +130,40 @@ describe('password reset (FR-AUTH-006)', () => {
   });
 });
 
-describe('passwordless login is off (owner decision D81)', () => {
-  it('email-code and magic-link endpoints do not exist', async () => {
+describe('email-code login (FR-AUTH-002, restored D100)', () => {
+  it('magic-link login does not exist', async () => {
+    const res = await getAuth().handler(
+      new Request(`${process.env.BETTER_AUTH_URL ?? 'http://localhost:3005'}/api/auth/sign-in/magic-link`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email: 'nobody@test.local' }),
+      }),
+    );
+    expect(res.status).toBe(404);
+  });
+
+  it('a code signs in a member, once; an account with 2FA gets no session from a code', async () => {
     const auth = getAuth();
-    for (const path of [
-      '/api/auth/email-otp/send-verification-otp',
-      '/api/auth/sign-in/email-otp',
-      '/api/auth/sign-in/magic-link',
-    ]) {
-      const res = await auth.handler(
-        new Request(`${process.env.BETTER_AUTH_URL ?? 'http://localhost:3005'}${path}`, {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ email: 'nobody@test.local', type: 'sign-in', otp: '123456' }),
-        }),
-      );
-      expect(res.status, path).toBe(404);
-    }
+    const m = await newActiveMember();
+    const otp = await auth.api.createVerificationOTP({ body: { email: m.email, type: 'sign-in' } });
+    await auth.api.signInEmailOTP({ body: { email: m.email, otp }, headers: new Headers() });
+    expect(await sessionCount(m.userId)).toBe(1);
+    await expect(
+      auth.api.signInEmailOTP({ body: { email: m.email, otp }, headers: new Headers() }),
+    ).rejects.toThrow();
+    // The password survives a code login (the email was already verified by the invite).
+    const [acc] = await db
+      .select({ password: accounts.password })
+      .from(accounts)
+      .where(eq(accounts.userId, m.userId));
+    expect(acc?.password).toBeTruthy();
+
+    const lt = await newActiveMember();
+    await db.update(users).set({ twoFactorEnabled: true }).where(eq(users.id, lt.userId));
+    const ltOtp = await auth.api.createVerificationOTP({ body: { email: lt.email, type: 'sign-in' } });
+    await expect(
+      auth.api.signInEmailOTP({ body: { email: lt.email, otp: ltOtp }, headers: new Headers() }),
+    ).rejects.toThrow();
+    expect(await sessionCount(lt.userId)).toBe(0);
   });
 });

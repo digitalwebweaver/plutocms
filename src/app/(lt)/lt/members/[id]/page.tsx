@@ -46,6 +46,7 @@ const ACTION_LABEL: Record<string, string> = {
   'member.status.deactivated': 'Deactivated',
   'auth.login': 'Logged in',
   'auth.login_failed': 'Failed login attempt',
+  'auth.activated_by_code': 'Joined by email code',
   'auth.logout': 'Logged out',
   'auth.password_changed': 'Changed password',
   'auth.password_reset': 'Reset password',

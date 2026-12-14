@@ -1,6 +1,6 @@
 'use server';
 
-import { and, eq } from 'drizzle-orm';
+import { and, eq, inArray } from 'drizzle-orm';
 import { headers } from 'next/headers';
 import type { Route } from 'next';
 import { redirect } from 'next/navigation';
@@ -45,6 +45,46 @@ const loginSchema = z.object({
   next: z.string().max(500).optional(),
 });
 
+/** Mobile login: look up the account by its unique mobile number, then sign in by email. */
+async function findLoginUser(chapterId: number, identifier: string) {
+  const byEmail = identifier.includes('@');
+  const mobile = byEmail ? null : normalizePhone(identifier);
+  if (!byEmail && !mobile) return undefined;
+  const [user] = await getDb()
+    .select({
+      id: users.id,
+      email: users.email,
+      status: users.status,
+      twoFactorEnabled: users.twoFactorEnabled,
+    })
+    .from(users)
+    .where(
+      and(
+        eq(users.chapterId, chapterId),
+        byEmail ? eq(users.email, identifier.toLowerCase()) : eq(users.mobile, mobile ?? ''),
+      ),
+    );
+  return user;
+}
+
+/**
+ * Failed logins are audited (FR-AUTH-015): against the account when it exists, otherwise against a
+ * hash of what was typed, so unknown identifiers aren't stored in clear.
+ */
+async function loginFailed(chapterId: number, identifier: string, userId: string | null, h: Headers) {
+  const db = getDb();
+  await recordLoginFailure(db, chapterId, identifier);
+  await audit(db, {
+    chapterId,
+    actorUserId: userId,
+    action: 'auth.login_failed',
+    targetType: userId ? 'user' : 'identifier',
+    targetId: userId ?? createHash('sha256').update(identifier.toLowerCase()).digest('hex').slice(0, 32),
+    ip: clientIp(h),
+    userAgent: h.get('user-agent'),
+  });
+}
+
 /** Password login with email or mobile (FR-AUTH-001, FR-AUTH-008). */
 export async function loginAction(_prev: LoginState, formData: FormData): Promise<LoginState> {
   const parsed = loginSchema.safeParse({
@@ -69,40 +109,8 @@ export async function loginAction(_prev: LoginState, formData: FormData): Promis
   const lock = await loginLock(db, chapter.id, parsed.data.identifier);
   if (lock.locked) return { identifier, error: tooManyMessage(lock.retryAfterSeconds) };
 
-  // Mobile login: look up the account by its unique mobile number, then sign in by email.
-  const byEmail = parsed.data.identifier.includes('@');
-  const mobile = byEmail ? null : normalizePhone(parsed.data.identifier);
-  const [user] =
-    byEmail || mobile
-      ? await db
-          .select({ id: users.id, email: users.email, status: users.status })
-          .from(users)
-          .where(
-            and(
-              eq(users.chapterId, chapter.id),
-              byEmail
-                ? eq(users.email, parsed.data.identifier.toLowerCase())
-                : eq(users.mobile, mobile ?? ''),
-            ),
-          )
-      : [];
-
-  // Failed logins are audited (FR-AUTH-015): against the account when it exists, otherwise against a
-  // hash of what was typed, so unknown identifiers aren't stored in clear.
-  const failed = async (userId: string | null) => {
-    await recordLoginFailure(db, chapter.id, parsed.data.identifier);
-    await audit(db, {
-      chapterId: chapter.id,
-      actorUserId: userId,
-      action: 'auth.login_failed',
-      targetType: userId ? 'user' : 'identifier',
-      targetId:
-        userId ??
-        createHash('sha256').update(parsed.data.identifier.toLowerCase()).digest('hex').slice(0, 32),
-      ip: clientIp(h),
-      userAgent: h.get('user-agent'),
-    });
-  };
+  const user = await findLoginUser(chapter.id, parsed.data.identifier);
+  const failed = (userId: string | null) => loginFailed(chapter.id, parsed.data.identifier, userId, h);
 
   if (!user || user.status !== 'active') {
     await burnVerifyTime(password);
@@ -126,6 +134,96 @@ export async function loginAction(_prev: LoginState, formData: FormData): Promis
 
   const actor = await getActor(db, user.id);
   if (!actor) return { identifier, error: GENERIC };
+  redirect(safeNext(next, actor));
+}
+
+// ---------------------------------------------------------------------------------------------
+// Login with an emailed code (FR-AUTH-002, restored by the owner 2026-12-14, D100). For members: accounts
+// with 2FA never get a code. A code also activates an invited account (it proves the email address).
+
+export type CodeState = { error?: string; sent?: boolean; identifier?: string };
+
+const identifierSchema = z.string().trim().min(1, 'Enter your email or mobile number').max(255);
+const CODE_FAILED = 'That code is wrong or has expired. Check the latest email, or ask for a new code.';
+
+/** Step 1: email a 6-digit code. Always the same answer, whether or not the account exists. */
+export async function requestLoginCodeAction(_prev: CodeState, formData: FormData): Promise<CodeState> {
+  const parsed = identifierSchema.safeParse(formData.get('identifier'));
+  const identifier = String(formData.get('identifier') ?? '');
+  if (!parsed.success) return { identifier, error: parsed.error.issues[0]?.message };
+  if (isHoneypotFilled(formData)) return { sent: true, identifier };
+  const h = await headers();
+  const allowed = await limit(
+    { key: `code-id:${parsed.data.toLowerCase()}`, ...LIMITS.codePerIdentifier },
+    { key: `code-ip:${clientIp(h)}`, ...LIMITS.codePerIp },
+  );
+  if (!allowed.allowed) return { identifier, error: tooManyMessage(allowed.retryAfterSeconds) };
+  const chapter = await getChapter();
+  const user = await findLoginUser(chapter.id, parsed.data);
+  if (user) {
+    try {
+      await getAuth().api.sendVerificationOTP({ body: { email: user.email, type: 'sign-in' }, headers: h });
+    } catch {
+      return { identifier, error: 'We couldn’t send the email just now. Try again in a minute.' };
+    }
+  }
+  return { sent: true, identifier: parsed.data };
+}
+
+/** Step 2: check the code, activate an invited account, sign in. Wrong codes count towards the lockout. */
+export async function verifyLoginCodeAction(_prev: CodeState, formData: FormData): Promise<CodeState> {
+  const parsedId = identifierSchema.safeParse(formData.get('identifier'));
+  const otp = String(formData.get('code') ?? '').trim();
+  const next = String(formData.get('next') ?? '') || undefined;
+  if (!parsedId.success) return { error: parsedId.error.issues[0]?.message };
+  const identifier = parsedId.data;
+  if (!/^\d{6}$/.test(otp))
+    return { sent: true, identifier, error: 'Enter the 6-digit code from the email.' };
+
+  const db = getDb();
+  const chapter = await getChapter();
+  const h = await headers();
+  const ip = await limit({ key: `login-ip:${clientIp(h)}`, ...LIMITS.loginPerIp });
+  if (!ip.allowed) return { sent: true, identifier, error: tooManyMessage(ip.retryAfterSeconds) };
+  const lock = await loginLock(db, chapter.id, identifier);
+  if (lock.locked) return { sent: true, identifier, error: tooManyMessage(lock.retryAfterSeconds) };
+
+  const user = await findLoginUser(chapter.id, identifier);
+  const usable = user && !user.twoFactorEnabled && (user.status === 'active' || user.status === 'invited');
+  const fail = async () => {
+    await loginFailed(chapter.id, identifier, user?.id ?? null, h);
+    return { sent: true, identifier, error: CODE_FAILED };
+  };
+  if (!user || !usable) return fail();
+
+  const auth = getAuth();
+  try {
+    // Check first (the code stays valid), so the account can be marked verified/active before sign-in.
+    await auth.api.checkVerificationOTP({ body: { email: user.email, type: 'sign-in', otp }, headers: h });
+  } catch {
+    return fail();
+  }
+  await db
+    .update(users)
+    .set({ emailVerified: true, status: 'active' })
+    .where(and(eq(users.id, user.id), inArray(users.status, ['active', 'invited'])));
+  if (user.status === 'invited')
+    await audit(db, {
+      chapterId: chapter.id,
+      actorUserId: user.id,
+      action: 'auth.activated_by_code',
+      targetType: 'user',
+      targetId: user.id,
+      ip: clientIp(h),
+    });
+  try {
+    await auth.api.signInEmailOTP({ body: { email: user.email, otp }, headers: h });
+  } catch {
+    return fail();
+  }
+  await clearLoginFailures(identifier);
+  const actor = await getActor(db, user.id);
+  if (!actor) return { sent: true, identifier, error: CODE_FAILED };
   redirect(safeNext(next, actor));
 }
 
@@ -158,7 +256,7 @@ export async function logoutAction() {
 }
 
 // ---------------------------------------------------------------------------------------------
-// 1B: password reset, invite acceptance (email-code and magic-link login removed: owner decision D81)
+// 1B: password reset, invite acceptance
 
 const emailSchema = z.email('Enter a valid email address').trim().toLowerCase().max(255);
 

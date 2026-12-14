@@ -45,6 +45,7 @@ const LABELS: Record<string, string> = {
   'member.deletion_requested': 'Asked for their data to be deleted',
   'member.anonymised': 'Deleted member data (anonymised)',
   'auth.login_failed': 'Failed login',
+  'auth.activated_by_code': 'Joined by email code',
   'auth.logout': 'Logged out',
   'auth.password_changed': 'Changed password',
   'auth.password_reset': 'Reset password',

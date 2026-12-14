@@ -69,8 +69,8 @@ export const emailTemplateDefaults: TemplateDefault[] = [
   },
   {
     key: 'otp',
-    label: 'Two-step verification code',
-    to: 'LT or member with two-step verification, when they ask for the code by email',
+    label: 'Login code',
+    to: 'Member logging in with an emailed code, or an account with two-step verification asking for its code by email',
     subject: 'Your {{chapter}} login code: {{code}}',
     preview: 'Your login code is {{code}}',
     bodyMd:

@@ -2,7 +2,7 @@ import 'server-only';
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { nextCookies } from 'better-auth/next-js';
-import { twoFactor } from 'better-auth/plugins';
+import { emailOTP, twoFactor } from 'better-auth/plugins';
 import { eq } from 'drizzle-orm';
 import { getDb } from '@/db';
 import { accounts, sessions, twoFactors, users, verifications } from '@/db/schema';
@@ -116,6 +116,8 @@ function createAuth() {
               .from(users)
               .where(eq(users.id, session.userId));
             if (user?.status !== 'active') return false;
+            // An emailed code is one factor: accounts with 2FA log in with password + second factor only.
+            if (user.twoFactorEnabled && ctx?.path === '/sign-in/email-otp') return false;
             // Store the client IP as our reverse proxy sees it (last X-Forwarded-For hop), for the sessions list.
             const h = ctx?.headers ?? ctx?.request?.headers;
             return h ? { data: { ...session, ipAddress: clientIp(h) } } : true;
@@ -176,6 +178,24 @@ function createAuth() {
           sendOTP: async ({ user, otp }) => {
             await sendAuthEmail('otp', user.email, { code: otp });
           },
+        },
+      }),
+      // Login with an emailed code (FR-AUTH-002, restored D100). Only active or invited accounts without 2FA
+      // get a code; the login actions in src/server/actions/auth.ts add the rate limits and invite activation.
+      emailOTP({
+        otpLength: 6,
+        expiresIn: 10 * MINUTE,
+        allowedAttempts: 5,
+        disableSignUp: true,
+        storeOTP: 'hashed',
+        sendVerificationOTP: async ({ email, otp, type }) => {
+          if (type !== 'sign-in') return;
+          const [u] = await db
+            .select({ status: users.status, twoFactorEnabled: users.twoFactorEnabled })
+            .from(users)
+            .where(eq(users.email, email.toLowerCase()));
+          if (!u || u.twoFactorEnabled || (u.status !== 'active' && u.status !== 'invited')) return;
+          await sendAuthEmail('otp', email, { code: otp });
         },
       }),
       nextCookies(), // must stay last: sets cookies from Server Actions

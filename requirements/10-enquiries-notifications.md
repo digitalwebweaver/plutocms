@@ -22,7 +22,7 @@ Turn member pages into lead sources: visitors send enquiries, members get them b
 | FR-NOTIF-005 | Visitor/join enquiries from the chapter site email the LT (or the configured recipients, FR-SET-006). |
 | FR-NOTIF-006 | Suppression: members with status `suspended` or `deactivated` receive no enquiry, expiry, announcement or status emails; their page and enquiry form are hidden (FR-MEM-006). Security emails to the account itself are also suppressed since login is blocked. |
 | FR-NOTIF-007 | Notification emails for: approval results, LT edits to a profile, member status changes, announcements (when the LT chooses email). |
-| FR-NOTIF-008 | Security emails: invite, password reset, emailed 2FA code, new-device login alert, 2FA changes (OTP / magic-link login removed, D81). These cannot be turned off by the user. |
+| FR-NOTIF-008 | Security emails: invite, password reset, emailed login or 2FA code, new-device login alert, 2FA changes (magic-link login removed, D81; email-code login restored, D100). These cannot be turned off by the user. |
 | FR-NOTIF-009 | Every email is logged in `notification_log` (type, recipient, status queued/sent/delivered/bounced/failed, provider message ID, timestamps); SES bounce/complaint webhooks update the status; LT sees failures in the dashboard. |
 | FR-NOTIF-010 | Emails are sent asynchronously via a BullMQ queue with retries (3 attempts, exponential backoff). |
 | FR-NOTIF-011 | Emails are built with React Email, branded per design.md, plain-text alternative included, sent from the chapter domain with SPF, DKIM and DMARC configured. |
