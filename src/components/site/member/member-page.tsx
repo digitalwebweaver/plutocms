@@ -526,7 +526,7 @@ export async function MemberPage({
     payments: (upiQr || d.payments.bankOnRequest) && (
       <Sec key="payments" type="payments" title="Pay">
         <div className="mp-pay">
-          {/* eslint-disable-next-line @next/next/no-img-element -- generated QR (data URI) */}
+          {}
           {upiQr && (
             <img
               src={upiQr}
@@ -570,7 +570,6 @@ export async function MemberPage({
                 <Icon name="award" />
               </span>
               <span style={{ minWidth: 0, flex: 1 }}>
-                <small>{r.term}</small>
                 <b>{r.title}</b>
               </span>
               {r.current && <span className="estatus estatus--up">Now</span>}

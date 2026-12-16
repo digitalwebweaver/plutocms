@@ -22,7 +22,7 @@ import { mediaUrls, type MediaKind } from './media';
 import { sanitizeRich } from './page-editor';
 import { allowedSections, approvedTestimonials, LAYOUT } from './page-sections';
 import { memberAssignments, memberBadges } from './teams';
-import { ROLE_TITLE, termRange } from './lt-terms';
+import { ROLE_TITLE } from './lt-terms';
 import { ltTerms } from '@/db/schema';
 import { todayIn } from '@/lib/format';
 
@@ -532,14 +532,12 @@ export async function pageData(db: Db, memberId: number, state: 'draft' | 'publi
             .where(eq(ltTerms.userId, m.userId))
         ).map((t) => ({
           title: ROLE_TITLE[t.role],
-          term: termRange(t.startsOn, t.endsOn),
           startsOn: t.startsOn,
           current: t.startsOn <= today && t.endsOn >= today,
           upcoming: t.startsOn > today,
         })),
         ...(await memberAssignments(db, m.id, today)).map((a) => ({
           title: a.displayTitle,
-          term: termRange(a.startsOn, a.endsOn),
           startsOn: a.startsOn,
           current: a.status === 'current',
           upcoming: a.status === 'upcoming',
