@@ -94,7 +94,10 @@ export function SiteFooter({
         <div className="ftr__bottom">
           <span>
             © {new Date().getFullYear()} LVB-Pluto. All rights reserved. ·{' '}
-            <Link href="/privacy">Privacy notice</Link>
+            <Link href="/privacy">Privacy notice</Link> · Design and developed by{' '}
+            <a href="https://digitalwebweaver.com/" target="_blank" rel="noopener">
+              Digital Web Weaver
+            </a>
           </span>
           <span className="ftr__hindi">मिलेंगे सबके हाथ, तब ही तो होंगे कामयाब</span>
         </div>
