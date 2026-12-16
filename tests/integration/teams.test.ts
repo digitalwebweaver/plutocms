@@ -106,8 +106,8 @@ describe('teams (FR-TEAM-001…003)', () => {
       '2027-02-01',
     );
     expect(badges).toEqual([
-      { label: 'Visitor Host Lead · Jan–Jun 2027', lead: true },
-      { label: 'Social Media Member · Jan–Jun 2027', lead: false },
+      { label: 'Visitor Host Lead', lead: true },
+      { label: 'Social Media Member', lead: false },
     ]);
   });
 

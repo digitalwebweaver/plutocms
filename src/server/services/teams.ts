@@ -7,7 +7,7 @@ import type { Actor } from '@/server/auth/actor';
 import { requirePermission } from '@/server/rbac/require';
 import { getSetting } from '@/server/settings';
 import { audit } from './audit';
-import { currentLtBadges, termRange } from './lt-terms';
+import { currentLtBadges } from './lt-terms';
 
 /**
  * Chapter teams and assignments (requirements/09). Badges only: no permissions (FR-TEAM-011).
@@ -396,13 +396,13 @@ export async function memberAssignments(db: Db, memberId: number, today = todayI
 
 /**
  * Current badges, one model for LT roles (from lt_terms) and team roles (FR-TEAM-004, business rule):
- * "Visitor Host Lead · Jan–Jun 2027". Leads and LT roles use the lead style.
+ * "Visitor Host Lead" (no term dates, owner 2026-12-16). Leads and LT roles use the lead style.
  */
 export async function memberBadges(db: Db, member: { id: number; userId: string }, today = todayIn()) {
   const teams = (await memberAssignments(db, member.id, today))
     .filter((a) => a.status === 'current')
     .map((a) => ({
-      label: `${a.displayTitle} · ${termRange(a.startsOn, a.endsOn)}`,
+      label: a.displayTitle,
       lead: a.position === 'lead',
     }));
   return [...(await currentLtBadges(db, member.userId, today)), ...teams];

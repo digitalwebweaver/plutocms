@@ -163,7 +163,7 @@ export async function currentLtBadges(db: Db, userId: string, today = todayIn())
     .from(ltTerms)
     .where(and(eq(ltTerms.userId, userId), lte(ltTerms.startsOn, today), gte(ltTerms.endsOn, today)));
   return terms.map((t) => ({
-    label: `${ROLE_TITLE[t.role]} · ${termRange(t.startsOn, t.endsOn)}`,
+    label: ROLE_TITLE[t.role], // no term dates on public badges (owner, 2026-12-16)
     lead: true,
   }));
 }
